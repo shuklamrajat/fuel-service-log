@@ -142,6 +142,11 @@ void main() {
       }
       log.check('last tank after F6', '8.00 L/100 km', await d.textOf('last-economy'));
       log.check(
+        'saving F6 says how that tank did against the ones before',
+        true,
+        find.textContaining('This tank: 8.00 L/100 km, ').evaluate().isNotEmpty,
+      );
+      log.check(
         'F4 economy before back-fill',
         true,
         (await d.textsIn('fill-${await fillId(11100)}')).contains('7.00 L/100 km'),
@@ -168,8 +173,21 @@ void main() {
 
       final bad = await addFill('2026-10-20', '12300', '20', '30.00');
       log.check('odometer below an earlier reading refused', true, bad?.contains('2026-10-12') ?? false);
+      // Back from the refused, unsaved fill-up asks first; Keep editing keeps
+      // the typed odometer, Discard leaves without saving.
       await tester.pageBack();
       await tester.pumpAndSettle();
+      log.check('Back on the unsaved fill-up asks to discard', true, find.byKey(const Key('discard-dialog')).evaluate().isNotEmpty);
+      await d.tapKey('keep-editing');
+      log.check(
+        'Keep editing stays on the form with the typed odometer',
+        '12300',
+        tester.widget<TextFormField>(find.byKey(const Key('fill-odometer'))).controller?.text,
+      );
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await d.tapKey('discard');
+      log.check('Discard leaves the form', true, find.byKey(const Key('save-fill')).evaluate().isEmpty);
       log.check('refused fill not stored', 7, (await db.select(db.fillUps).get()).length);
 
       // Reminders and services.

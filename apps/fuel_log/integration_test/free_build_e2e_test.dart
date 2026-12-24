@@ -133,7 +133,11 @@ void main() {
       );
       // About, at the foot of Settings: the new logo (the launcher icon's
       // artwork, drawn live) beside the app's name.
-      log.check('About row names the app', 'Wrenchnote | ${fuelConfig.tagline}', await d.textsIn('settings-about'));
+      log.check(
+        'About row names the app, its version and its maker',
+        'Wrenchnote | ${fuelConfig.tagline}\nVersion 0.1.0 · Made by Devs at Widdle Studios',
+        await d.textsIn('settings-about'),
+      );
       log.check(
         'About row shows the drawn logo, not the plain brand dot',
         1,

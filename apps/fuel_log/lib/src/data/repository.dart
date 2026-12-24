@@ -13,6 +13,25 @@ final fuelDbProvider = Provider<FuelDb>((ref) {
   return db;
 });
 
+/// The version name in pubspec.yaml, written into backups and shown under About.
+const fuelAppVersion = '0.1.0';
+
+/// Backup and restore of everything in the app (Settings > Backup and restore).
+final fuelBackupProvider = Provider<CoreBackup>(
+  (ref) => CoreBackup(
+    db: ref.watch(fuelDbProvider),
+    app: 'wrenchnote',
+    appName: 'Wrenchnote',
+    appVersion: fuelAppVersion,
+    labels: const {'vehicles': 'vehicles', 'fill_ups': 'fill-ups', 'services': 'services', 'reminders': 'reminders'},
+    dir: ref.watch(coreBackupDirProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);
+
+/// Puts the backup service behind the shared Settings row.
+final fuelBackupOverride = coreBackupProvider.overrideWith((ref) => ref.watch(fuelBackupProvider));
+
 final repositoryProvider = Provider<FuelRepository>((ref) => FuelRepository(ref.watch(fuelDbProvider)));
 
 class SaveResult {

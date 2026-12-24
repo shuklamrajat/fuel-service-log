@@ -9,7 +9,7 @@ field, so they are worked into the title, short and full description.
 |---|---|---|
 | App name (30) | Wrenchnote: Car & Fuel Log | 26 |
 | Short description (80) | Fuel log, MPG tracker & car maintenance reminders. Every car cost in one place. | 79 |
-| Full description (4000) | below | 3747 |
+| Full description (4000) | below | 3864 |
 | Category | Auto & Vehicles (Play) / Utilities (App Store) | |
 | Contains ads | Yes: one AdMob banner on the main screen (paid Pro will remove it) | |
 | In-app purchases | Yes: Pro $19.99/year with 7-day free trial, or $39.99 once | |
@@ -87,6 +87,7 @@ Wrenchnote is a little logbook with a wrench and a smile, and it's designed to f
 • No account and no sign-up
 • One small banner ad; nothing you enter is ever used for ads
 • Your logs are stored on your phone and never uploaded by us
+• Back up your cars, fill-ups and reminders to a file you keep (Drive, Files or email) and restore it on a new phone
 • Exports only go where you choose to send them
 
 ❓ GOOD TO KNOW
@@ -106,5 +107,5 @@ Questions or ideas? We read every message, and the best ideas end up in the app.
 ## What's new
 
 ```text
-First release: fill-ups with real full-to-full fuel economy, service reminders by date or distance, cost reports, any units, a dark mode, and more vehicles and exports with Pro.
+New: back up everything to a file you keep and restore it on a new phone, see how each tank did against your average, and no more lost edits when you tap Back.
 ```
