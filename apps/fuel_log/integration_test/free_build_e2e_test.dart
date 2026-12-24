@@ -90,8 +90,14 @@ void main() {
 
       // Export is a Pro feature: it must go straight to the share sheet.
       await d.tapKey('tab-costs');
-      if (!d.exists('export-csv')) await d.tapKey('tab-costs'); // the tank message may have taken the first tap
-      log.check('Costs tab opens', true, d.exists('export-csv'));
+      final exportCsv = find.byKey(const Key('export-csv'));
+      try {
+        await d.reveal(exportCsv); // further down the list on some screens
+      } catch (_) {
+        await d.tapKey('tab-costs'); // the tank message may have taken the first tap
+        await d.reveal(exportCsv);
+      }
+      log.check('Costs tab opens with its export button', true, exportCsv.evaluate().isNotEmpty);
       await d.tapKey('export-csv');
       await d.waitUntil(() => sharer.shared.length == 1, 'CSV export');
       log.check('export: no paywall', false, d.exists('paywall'));
