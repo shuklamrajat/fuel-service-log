@@ -1,0 +1,1 @@
+[ 1288.550319] RenderThread[4804]: segfault at 563693c6ec10 ip 00005636c8e0e42b sp 00007f4871e0c700 error 4 likely on CPU 3 (core 1, socket 0)
