@@ -301,6 +301,13 @@ void main() {
 
       await d.tapKey('vehicle-switcher');
       await d.pick('Civic');
+      // The Civic's figures arrive from the database a moment after the
+      // switch (seen on the Fold): wait until the last-tank chip has left the
+      // F-150's value, then read the average.
+      await d.waitUntil(
+        () => tester.widget<Text>(find.byKey(const Key('last-economy'))).data != '12.86 L/100 km',
+        'the Civic figures after switching back',
+      );
       log.check('Civic average unchanged by F-150', '8.63 L/100 km', await d.textOf('avg-economy'));
 
       // Switch to US units.
