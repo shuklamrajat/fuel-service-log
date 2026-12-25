@@ -1,0 +1,185 @@
+{
+  "scenario": "fuel_log: backup, restore, refusals, undo",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [
+    "wrenchnote-backup.json"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "average before the backup",
+      "expected": "7.50 L/100 km",
+      "observed": "7.50 L/100 km",
+      "pass": true
+    },
+    {
+      "name": "no backup yet",
+      "expected": "No backup yet",
+      "observed": "No backup yet",
+      "pass": true
+    },
+    {
+      "name": "backup names the app",
+      "expected": "wrenchnote",
+      "observed": "wrenchnote",
+      "pass": true
+    },
+    {
+      "name": "backup holds every table",
+      "expected": [
+        "vehicles",
+        "fill_ups",
+        "services",
+        "reminders"
+      ],
+      "observed": [
+        "vehicles",
+        "fill_ups",
+        "services",
+        "reminders"
+      ],
+      "pass": true
+    },
+    {
+      "name": "backup holds the car, three fill-ups and the reminder",
+      "expected": [
+        1,
+        3,
+        0,
+        1
+      ],
+      "observed": [
+        1,
+        3,
+        0,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "name": "reminder gone after the mistake",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "name": "a PDF is refused",
+      "expected": "This isn’t a Wrenchnote backup file.",
+      "observed": "This isn’t a Wrenchnote backup file.",
+      "pass": true
+    },
+    {
+      "name": "another app’s backup is refused, naming it",
+      "expected": "This backup is from Wagebird, not Wrenchnote.",
+      "observed": "This backup is from Wagebird, not Wrenchnote.",
+      "pass": true
+    },
+    {
+      "name": "a backup from a newer version is refused",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "an edited backup is refused",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "refused files changed nothing",
+      "expected": [
+        "fill 1 10000000",
+        "fill 2 10500000",
+        "fill 3 11000000",
+        "fill 4 11400000"
+      ],
+      "observed": [
+        "fill 1 10000000",
+        "fill 2 10500000",
+        "fill 3 11000000",
+        "fill 4 11400000"
+      ],
+      "pass": true
+    },
+    {
+      "name": "preview counts what the file holds",
+      "expected": "It holds 1 vehicle, 3 fill-ups, 0 services, 1 reminder.",
+      "observed": "It holds 1 vehicle, 3 fill-ups, 0 services, 1 reminder.",
+      "pass": true
+    },
+    {
+      "name": "Cancel changes nothing",
+      "expected": [
+        "fill 1 10000000",
+        "fill 2 10500000",
+        "fill 3 11000000",
+        "fill 4 11400000"
+      ],
+      "observed": [
+        "fill 1 10000000",
+        "fill 2 10500000",
+        "fill 3 11000000",
+        "fill 4 11400000"
+      ],
+      "pass": true
+    },
+    {
+      "name": "restore brings back exactly the backed-up rows, same ids",
+      "expected": [
+        "fill 1 10000000",
+        "fill 2 10500000",
+        "fill 3 11000000",
+        "reminder 1 Oil change"
+      ],
+      "observed": [
+        "fill 1 10000000",
+        "fill 2 10500000",
+        "fill 3 11000000",
+        "reminder 1 Oil change"
+      ],
+      "pass": true
+    },
+    {
+      "name": "a safety copy of the replaced data was kept",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "the economy redraws from the restored fill-ups",
+      "expected": "7.50 L/100 km",
+      "observed": "7.50 L/100 km",
+      "pass": true
+    },
+    {
+      "name": "the reminder is back on screen",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "new fill-up after restore has a new id",
+      "expected": 4,
+      "observed": 4,
+      "pass": true
+    },
+    {
+      "name": "safety copy brings back the state before the restore",
+      "expected": [
+        "fill 1 10000000",
+        "fill 2 10500000",
+        "fill 3 11000000",
+        "fill 4 11400000"
+      ],
+      "observed": [
+        "fill 1 10000000",
+        "fill 2 10500000",
+        "fill 3 11000000",
+        "fill 4 11400000"
+      ],
+      "pass": true
+    }
+  ]
+}
