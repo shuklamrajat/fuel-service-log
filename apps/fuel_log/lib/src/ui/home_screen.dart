@@ -314,11 +314,20 @@ class _BrandChip extends StatelessWidget {
         children: [
           Icon(icon, size: 14, color: brand.onBrand),
           const SizedBox(width: 5),
-          Text('$label ', style: TextStyle(color: brand.onBrand.withValues(alpha: 0.8), fontSize: 12)),
-          Text(
-            value,
-            key: valueKey,
-            style: TextStyle(color: brand.onBrand, fontWeight: FontWeight.w800, fontSize: 12),
+          // On a narrow phone with long units (miles, mpg) the value moves under
+          // its label instead of running off the chip.
+          Flexible(
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text('$label ', style: TextStyle(color: brand.onBrand.withValues(alpha: 0.8), fontSize: 12)),
+                Text(
+                  value,
+                  key: valueKey,
+                  style: TextStyle(color: brand.onBrand, fontWeight: FontWeight.w800, fontSize: 12),
+                ),
+              ],
+            ),
           ),
         ],
       ),
