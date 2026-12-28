@@ -1,0 +1,10 @@
+Device: pixel_fold API 35, part: tests
+PASS ads_e2e_test (141s)
+PASS app_e2e_test (190s)
+PASS backup_e2e_test (121s)
+PASS billing_e2e_test (110s)
+PASS review_shot_test (61s)
+PASS review_walkthrough_test (150s)
+PASS screens_ios_test (60s)
+PASS tour_e2e_test (70s)
+RESULT: tests on pixel_fold API 35 passed
