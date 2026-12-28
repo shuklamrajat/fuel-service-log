@@ -1,0 +1,16 @@
+﻿Vehicle,Civic,
+Period,All time
+
+Fill-ups
+Date,Odometer (km),Fuel (L),Total paid,Full tank,Missed previous,Distance since last full (km),Economy (L/100 km),Note
+2026-10-01,10000.0,35.000,52.50,yes,no,,,
+2026-10-12,10500.0,40.000,60.00,yes,no,500.0,8.00,
+
+Services
+Date,Odometer (km),Service,Cost,Note
+
+Fuel cost,112.50
+Service cost,0.00
+Total cost,112.50
+Distance (km),500.0
+Average economy (L/100 km),8.00
