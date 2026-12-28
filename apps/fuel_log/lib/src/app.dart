@@ -15,6 +15,7 @@ const fuelConfig = AppConfig(
   tagline: 'Fuel economy, costs and service reminders',
   privacyPolicyUrl: 'https://shuklamrajat.github.io/widdle-privacy/wrenchnote/',
   androidPackage: 'com.studioswiddle.wrenchnote',
+  storeProductId: 'wrenchnote_pro_annual',
   seedColor: Color(0xFF3949AB),
   accentColor: Color(0xFFFF7043),
   gradientEndColor: Color(0xFF1A237E),
