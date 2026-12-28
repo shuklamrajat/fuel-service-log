@@ -1,0 +1,2 @@
+12-28 11:37:01.898   559   591 W ActivityManager: Slow operation: 56ms so far, now at startProcess: starting to update pids map
+12-28 11:37:01.923   559   591 W ActivityManager: Slow operation: 80ms so far, now at startProcess: done updating pids map
