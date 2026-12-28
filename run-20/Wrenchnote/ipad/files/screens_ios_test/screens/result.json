@@ -1,0 +1,51 @@
+{
+  "scenario": "fuel_log: main screens at device size",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "welcome: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "fuel: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "service: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "costs: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "add_fill: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "settings: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "backup: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    }
+  ]
+}
