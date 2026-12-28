@@ -14,7 +14,7 @@ final fuelDbProvider = Provider<FuelDb>((ref) {
 });
 
 /// The version name in pubspec.yaml, written into backups and shown under About.
-const fuelAppVersion = '0.1.0';
+const fuelAppVersion = '0.2.0';
 
 /// Backup and restore of everything in the app (Settings > Backup and restore).
 final fuelBackupProvider = Provider<CoreBackup>(

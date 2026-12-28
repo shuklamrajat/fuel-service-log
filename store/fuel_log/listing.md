@@ -11,8 +11,8 @@ field, so they are worked into the title, short and full description.
 | Short description (80) | Fuel log, MPG tracker & car maintenance reminders. Every car cost in one place. | 79 |
 | Full description (4000) | below | 3864 |
 | Category | Auto & Vehicles (Play) / Utilities (App Store) | |
-| Contains ads | Yes: one AdMob banner on the main screen (paid Pro will remove it) | |
-| In-app purchases | Yes: Pro $19.99/year with 7-day free trial, or $39.99 once | |
+| Contains ads | Yes: one AdMob banner on the main screen (Pro removes it) | |
+| In-app purchases | Yes: Pro $9.99/year with a 7-day free trial (product id pro_annual) | |
 | Target search terms | fuel log, mpg tracker, gas mileage, car maintenance, oil change reminder, service log, fuel economy, car expenses, mileage log, fuel cost | |
 
 App Store (later): subtitle "MPG, service reminders & costs" (30/30), keywords "mpg,fuel,gas,mileage,car,maintenance,oil,service,log,expense,vehicle,reminder" (77/100).
@@ -99,7 +99,7 @@ WHO IT'S FOR
 Drivers who want to know their real fuel consumption and keep on top of maintenance: daily commuters, families with more than one car, rideshare and delivery drivers tracking costs, motorbike riders, and anyone getting a car ready to sell with a full service record.
 
 FREE AND PRO
-Wrenchnote is free for one vehicle with unlimited fill-ups, reminders, services and cost reports. Wrenchnote Pro adds more vehicles and exports: $19.99 a year with a 7-day free trial, or $39.99 once for life. Prices may vary by country and are shown in the app before you buy.
+Wrenchnote is free for one vehicle with unlimited fill-ups, reminders, services and cost reports. Wrenchnote Pro adds more vehicles, exports and no ads: $9.99 a year after a 7-day free trial. The price in your country is shown in the app before you buy. Cancel anytime in Google Play.
 
 Questions or ideas? We read every message, and the best ideas end up in the app.
 ```

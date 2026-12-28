@@ -20,7 +20,7 @@ review until Rajat has seen it and said yes.
 | Privacy policy URL | https://shuklamrajat.github.io/widdle-privacy/wrenchnote/ | |
 | Support URL | https://shuklamrajat.github.io/widdle-privacy/wrenchnote/support/ | |
 | Copyright | 2026 Widdle Studios | |
-| Price | Free, with one banner ad | |
+| Price | Free, with one banner ad; Pro $9.99/year subscription (7-day free trial) | |
 | Age rating | 4+ (no objectionable content; one banner ad) | |
 
 ## Screenshots Apple needs
@@ -71,7 +71,7 @@ Fuel economy is only accurate measured from one full tank to the next. Wrenchnot
 🛠️ MEET WRENCHNOTE
 Wrenchnote is a little logbook with a wrench and a smile, and it's designed to feel good to use: smooth animations, charts that draw themselves as your data grows, and a calm dark mode for late drives. Prefer less movement? Wrenchnote follows your phone's reduce-motion setting.
 
-🚗 EVERY VEHICLE, AND EXPORTS
+🚗 EVERY VEHICLE, AND EXPORTS (PRO)
 • Track as many cars, motorbikes, vans and trucks as you own, each with its own history
 • Export the full history as CSV for spreadsheets
 • Export a PDF history, handy when you sell the car and want to show it was looked after
@@ -91,8 +91,8 @@ Wrenchnote is a little logbook with a wrench and a smile, and it's designed to f
 WHO IT'S FOR
 Drivers who want to know their real fuel consumption and keep on top of maintenance: daily commuters, families with more than one car, rideshare and delivery drivers tracking costs, motorbike riders, and anyone getting a car ready to sell with a full service record.
 
-FREE
-Every feature, more vehicles and exports included, is free for now. One small banner ad keeps it that way.
+FREE AND PRO
+Wrenchnote is free for one vehicle with unlimited fill-ups, reminders, services and cost reports. Wrenchnote Pro adds more vehicles, exports and no ads: $9.99 a year after a 7-day free trial. Pro renews yearly unless cancelled at least 24 hours before the period ends; manage or cancel it in your Apple Account settings. Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 Questions or ideas? We read every message, and the best ideas end up in the app.
 ```
