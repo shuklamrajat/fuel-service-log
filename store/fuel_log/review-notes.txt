@@ -1,0 +1,13 @@
+Hello App Review team,
+
+Thank you for reviewing Wrenchnote. Here is the information you asked for.
+
+1. Screen recording: attached. It was recorded on the iPhone simulator running the latest iOS, because we do not have a physical iPhone available for recording right now; we test every build on iPhone and iPad simulators before submitting. It starts at launch and shows adding a car, logging two fill-ups and an oil change, the fuel economy and cost reports, buying Wrenchnote Pro, and then adding a second vehicle, which is a Pro feature. The simulator has no App Store account, so in the recording the purchase is answered by a test store; on a device the purchase goes through the App Store sheet as usual. Wrenchnote has no accounts, no sign-in and no shared user content.
+2. Purpose and audience: Wrenchnote is a fuel and maintenance log for car, motorbike and truck owners. It tracks fill-ups, fuel economy, service history, reminders and running costs.
+3. Setup: no login or sample files are needed. On first launch, tap Skip or Next, then Add your first vehicle, enter a name and Save. Tap Add fill-up to log fuel; after two full tanks the economy appears. Service and Costs are the other tabs; Settings holds units, backup and the Pro row.
+4. External services: Google AdMob shows one banner ad to free users. Apple's StoreKit handles the Pro subscription. There is no server of our own, no analytics service and no AI service; all data stays on the device.
+5. Regions: the app works the same in every region. Distance, fuel units and currency are chosen in Settings.
+6. Regulated industry: not applicable.
+7. In-App Purchase: one auto-renewable subscription, Wrenchnote Pro yearly (wrenchnote_pro_annual), $9.99 a year with a 7-day free trial. It unlocks more than one vehicle and CSV and PDF exports, and removes the ad. Open Settings, then the Pro row, to see it.
+
+Devs at Widdle Studios
