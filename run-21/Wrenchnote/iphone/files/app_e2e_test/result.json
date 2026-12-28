@@ -1,0 +1,361 @@
+{
+  "scenario": "fuel_log: two vehicles, partial/missed/back-filled fills, reminders, units",
+  "timeZone": "EST",
+  "inputs": {
+    "civic_fills": [
+      "2026-09-01 10000 km 40 L $60.00 partial=false missed=false",
+      "2026-09-08 10450 km 20 L $31.00 partial=true missed=false",
+      "2026-09-12 10600 km 25 L $38.75 partial=false missed=false",
+      "2026-09-20 11100 km 35 L $52.50 partial=false missed=false",
+      "2026-10-05 11900 km 30 L $45.00 partial=false missed=true",
+      "2026-10-12 12400 km 40 L $62.00 partial=false missed=false"
+    ]
+  },
+  "files": [
+    "civic.csv",
+    "civic.pdf"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "saved fill 2026-09-01",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved fill 2026-09-08",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved fill 2026-09-12",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved fill 2026-09-20",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved fill 2026-10-05",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved fill 2026-10-12",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "last tank after F6",
+      "expected": "8.00 L/100 km",
+      "observed": "8.00 L/100 km",
+      "pass": true
+    },
+    {
+      "name": "saving F6 says how that tank did against the ones before",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "F4 economy before back-fill",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "F5 shows no economy (missed previous)",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "saved back-filled F7",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "F4 economy after back-fill",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "average economy",
+      "expected": "8.63 L/100 km",
+      "observed": "8.63 L/100 km",
+      "pass": true
+    },
+    {
+      "name": "economy chart, one point per measured tank (screen reader)",
+      "expected": "Economy per tank. 12 Sep 7.50 L/100 km. 20 Sep 10.60 L/100 km. 12 Oct 8.00 L/100 km.",
+      "observed": "Economy per tank. 12 Sep 7.50 L/100 km. 20 Sep 10.60 L/100 km. 12 Oct 8.00 L/100 km.",
+      "pass": true
+    },
+    {
+      "name": "odometer below an earlier reading refused",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Back on the unsaved fill-up asks to discard",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Keep editing stays on the form with the typed odometer",
+      "expected": "12300",
+      "observed": "12300",
+      "pass": true
+    },
+    {
+      "name": "Discard leaves the form",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "refused fill not stored",
+      "expected": 7,
+      "observed": 7,
+      "pass": true
+    },
+    {
+      "name": "oil change before service",
+      "expected": "Overdue",
+      "observed": "Overdue",
+      "pass": true
+    },
+    {
+      "name": "reset-reminder checkbox offered",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "oil change after service",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true
+    },
+    {
+      "name": "oil change next due",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "tire rotation",
+      "expected": "Due soon",
+      "observed": "Due soon",
+      "pass": true
+    },
+    {
+      "name": "inspection",
+      "expected": "Overdue",
+      "observed": "Overdue",
+      "pass": true
+    },
+    {
+      "name": "total cost",
+      "expected": "$606.24",
+      "observed": "$606.24",
+      "pass": true
+    },
+    {
+      "name": "fuel cost",
+      "expected": "$316.25",
+      "observed": "$316.25",
+      "pass": true
+    },
+    {
+      "name": "service cost",
+      "expected": "$289.99",
+      "observed": "$289.99",
+      "pass": true
+    },
+    {
+      "name": "distance",
+      "expected": "2,400 km",
+      "observed": "2,400 km",
+      "pass": true
+    },
+    {
+      "name": "cost per distance",
+      "expected": "$0.25/km",
+      "observed": "$0.25/km",
+      "pass": true
+    },
+    {
+      "name": "fuel vs service ring",
+      "expected": "Fuel $316.25, 52%. Service $289.99, 48%.",
+      "observed": "Fuel $316.25, 52%. Service $289.99, 48%.",
+      "pass": true
+    },
+    {
+      "name": "spend by month chart",
+      "expected": "Spend by month. Jun nothing. Jul nothing. Aug nothing. Sep $289.24: fuel $209.25, service $79.99. Oct $317.00: fuel $107.00, service $210.00. Nov nothing.",
+      "observed": "Spend by month. Jun nothing. Jul nothing. Aug nothing. Sep $289.24: fuel $209.25, service $79.99. Oct $317.00: fuel $107.00, service $210.00. Nov nothing.",
+      "pass": true
+    },
+    {
+      "name": "paywall shown before export",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "confetti plays after buying Pro",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "confetti cleared once landed",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "name": "CSV fill rows in odometer order",
+      "expected": [
+        "10000.0",
+        "10450.0",
+        "10600.0",
+        "10850.0",
+        "11100.0",
+        "11900.0",
+        "12400.0"
+      ],
+      "observed": [
+        "10000.0",
+        "10450.0",
+        "10600.0",
+        "10850.0",
+        "11100.0",
+        "11900.0",
+        "12400.0"
+      ],
+      "pass": true
+    },
+    {
+      "name": "CSV F4 economy",
+      "expected": "10.60",
+      "observed": "10.60",
+      "pass": true
+    },
+    {
+      "name": "CSV F5 missed and no economy",
+      "expected": [
+        "yes",
+        ""
+      ],
+      "observed": [
+        "yes",
+        ""
+      ],
+      "pass": true
+    },
+    {
+      "name": "CSV total cost",
+      "expected": "Total cost,606.24",
+      "observed": "Total cost,606.24",
+      "pass": true
+    },
+    {
+      "name": "CSV average economy",
+      "expected": "Average economy (L/100 km),8.63",
+      "observed": "Average economy (L/100 km),8.63",
+      "pass": true
+    },
+    {
+      "name": "saved G1",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved G2",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved G3",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "F-150 last tank",
+      "expected": "12.86 L/100 km",
+      "observed": "12.86 L/100 km",
+      "pass": true
+    },
+    {
+      "name": "Civic average unchanged by F-150",
+      "expected": "8.63 L/100 km",
+      "observed": "8.63 L/100 km",
+      "pass": true
+    },
+    {
+      "name": "Civic average in US mpg",
+      "expected": "27.27 mpg",
+      "observed": "27.27 mpg",
+      "pass": true
+    },
+    {
+      "name": "Civic odometer in miles",
+      "expected": "7,705 mi",
+      "observed": "7,705 mi",
+      "pass": true
+    },
+    {
+      "name": "economy chart in US mpg",
+      "expected": "Economy per tank. 12 Sep 31.36 mpg. 20 Sep 22.19 mpg. 12 Oct 29.40 mpg.",
+      "observed": "Economy per tank. 12 Sep 31.36 mpg. 20 Sep 22.19 mpg. 12 Oct 29.40 mpg.",
+      "pass": true
+    },
+    {
+      "name": "stored odometer unchanged by unit switch (m)",
+      "expected": 50700000,
+      "observed": 50700000,
+      "pass": true
+    },
+    {
+      "name": "Settings switches the app to dark",
+      "expected": "Brightness.dark",
+      "observed": "Brightness.dark",
+      "pass": true
+    },
+    {
+      "name": "reopened: still dark",
+      "expected": "Brightness.dark",
+      "observed": "Brightness.dark",
+      "pass": true
+    },
+    {
+      "name": "reopened: US units kept",
+      "expected": "27.27 mpg",
+      "observed": "27.27 mpg",
+      "pass": true
+    },
+    {
+      "name": "reopened: no onboarding again",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    }
+  ]
+}

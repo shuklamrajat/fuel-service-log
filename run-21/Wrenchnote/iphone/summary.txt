@@ -1,0 +1,19 @@
+Device: gate-iphone (gate-iphone (6B64C672-8FAF-4389-848B-60F5C2E7435A) (Booted) )
+PASS launch twice on its own
+PASS ads_e2e_test (459s)
+  ads_e2e_test ads_e2e_test/outside_eea/result.json: 5/5 checks passed
+  ads_e2e_test ads_e2e_test/eea/result.json: 27/27 checks passed
+PASS app_e2e_test (434s)
+  app_e2e_test app_e2e_test/result.json: 53/53 checks passed
+PASS backup_e2e_test (266s)
+  backup_e2e_test backup_e2e_test/backup/result.json: 19/19 checks passed
+PASS billing_e2e_test (294s)
+  billing_e2e_test billing_e2e_test/result.json: 32/32 checks passed
+PASS review_shot_test (122s)
+  review_shot_test review_shot_test/result.json: 4/4 checks passed
+PASS review_walkthrough_test (244s)
+  review_walkthrough_test review_walkthrough_test/result.json: 5/5 checks passed
+PASS screens_ios_test (223s)
+  screens_ios_test screens_ios_test/screens/result.json: 7/7 checks passed
+PASS tour_e2e_test (193s)
+  tour_e2e_test tour_e2e_test/tour/result.json: 52/52 checks passed
