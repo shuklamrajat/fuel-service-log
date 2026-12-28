@@ -1,0 +1,117 @@
+{
+  "scenario": "fuel_log: Wrenchnote as shipped now: every Pro feature free, privacy link",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [
+    "civic.csv"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "desktop build shows no ad",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "economy from two full tanks",
+      "expected": "8.00 L/100 km",
+      "observed": "8.00 L/100 km",
+      "pass": true
+    },
+    {
+      "name": "Costs tab opens with its export button",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "export: no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "CSV total is both fill-ups",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "second vehicle: no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "two vehicles saved",
+      "expected": [
+        "Civic",
+        "F-150"
+      ],
+      "observed": [
+        "Civic",
+        "F-150"
+      ],
+      "pass": true
+    },
+    {
+      "name": "Settings says Pro is free for now",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "tapping the Pro row opens no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "privacy policy opens this app's own page",
+      "expected": [
+        "https://shuklamrajat.github.io/widdle-privacy/wrenchnote/"
+      ],
+      "observed": [
+        "https://shuklamrajat.github.io/widdle-privacy/wrenchnote/"
+      ],
+      "pass": true
+    },
+    {
+      "name": "no error after the link opened",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "no browser: the address is shown instead",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "About row names the app, its version and its maker",
+      "expected": "Wrenchnote | Fuel economy, costs and service reminders\nVersion 0.1.0 · Made by Devs at Widdle Studios",
+      "observed": "Wrenchnote | Fuel economy, costs and service reminders\nVersion 0.1.0 · Made by Devs at Widdle Studios",
+      "pass": true
+    },
+    {
+      "name": "About row shows the drawn logo, not the plain brand dot",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "name": "after a restart: export still free",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "nothing about Pro was stored on the phone",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    }
+  ]
+}
