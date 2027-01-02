@@ -15,6 +15,7 @@ Future<void> main() async {
         sharedPrefsProvider.overrideWithValue(prefs),
         appConfigProvider.overrideWithValue(fuelConfig),
         fuelBackupOverride,
+        fuelRemindersOverride,
       ],
       child: const FuelApp(),
     ),

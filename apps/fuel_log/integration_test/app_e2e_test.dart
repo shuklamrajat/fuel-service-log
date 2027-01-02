@@ -166,13 +166,13 @@ void main() {
       log.check('average economy', '8.63 L/100 km', await d.textOf('avg-economy'));
       log.check(
         'economy chart, one point per measured tank (screen reader)',
-        'Economy per tank. 12 Sep 7.50 L/100 km. 20 Sep 10.60 L/100 km. 12 Oct 8.00 L/100 km.',
+        'Economy per tank. Sep 12 7.50 L/100 km. Sep 20 10.60 L/100 km. Oct 12 8.00 L/100 km.',
         spoken('economy-chart'),
       );
       await shots.take('1_fuel');
 
       final bad = await addFill('2026-10-20', '12300', '20', '30.00');
-      log.check('odometer below an earlier reading refused', true, bad?.contains('2026-10-12') ?? false);
+      log.check('odometer below an earlier reading refused', true, bad?.contains('Oct 12, 2026') ?? false);
       // Back from the refused, unsaved fill-up asks first; Keep editing keeps
       // the typed odometer, Discard leaves without saving.
       await tester.pageBack();
@@ -219,7 +219,7 @@ void main() {
       log.check(
         'oil change next due',
         true,
-        (await d.textsIn('reminder-$oil')).contains('Due 14 Mar 2027 or 15,800 km'),
+        (await d.textsIn('reminder-$oil')).contains('Due Mar 14, 2027 or 15,800 km'),
       );
       log.check('tire rotation', 'Due soon', await d.textsIn('reminder-state-${await reminderId('Tire rotation')}'));
       log.check('inspection', 'Overdue', await d.textsIn('reminder-state-${await reminderId('Inspection')}'));
@@ -324,7 +324,7 @@ void main() {
       log.check('Civic odometer in miles', '7,705 mi', await d.textOf('odometer'));
       log.check(
         'economy chart in US mpg',
-        'Economy per tank. 12 Sep 31.36 mpg. 20 Sep 22.19 mpg. 12 Oct 29.40 mpg.',
+        'Economy per tank. Sep 12 31.36 mpg. Sep 20 22.19 mpg. Oct 12 29.40 mpg.',
         spoken('economy-chart'),
       );
       final stored = (await db.select(db.fillUps).get()).map((f) => f.odometerM).reduce((a, b) => a > b ? a : b);

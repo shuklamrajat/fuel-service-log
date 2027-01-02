@@ -8,6 +8,7 @@ import '../domain/engine.dart';
 import 'costs_tab.dart';
 import 'edit_screens.dart';
 import 'format.dart';
+import 'next_up_panel.dart';
 import 'scenes.dart';
 import 'service_tab.dart';
 import 'units_section.dart';
@@ -23,7 +24,34 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   int _tab = 0;
 
   @override
+  void initState() {
+    super.initState();
+    // The tap that launched the app came before this screen did.
+    final tap = ref.read(reminderTapProvider);
+    if (tap != null) _openFrom(tap);
+  }
+
+  /// A tapped reminder opens its own car's service list.
+  void _openFrom(String tap) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      ref.read(reminderTapProvider.notifier).done();
+      if (!backToHome(context)) return;
+      final car = tap.startsWith('service:') ? int.tryParse(tap.substring(8)) : null;
+      if (car != null) await ref.read(selectedVehicleIdProvider.notifier).select(car);
+      if (mounted) setState(() => _tab = 1);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // The tour points at the first tab, wherever it was replayed from.
+    ref.listen(tourControllerProvider.select((t) => t.active), (_, on) {
+      if (on) setState(() => _tab = 0);
+    });
+    ref.listen(reminderTapProvider, (_, tap) {
+      if (tap != null) _openFrom(tap);
+    });
     final vehicles = ref.watch(vehiclesProvider).value;
     final v = ref.watch(currentVehicleProvider);
     if (vehicles == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
@@ -84,32 +112,32 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       body: IndexedStack(
         index: _tab,
         children: [
-          FuelTab(vehicle: v),
+          CarTab(vehicle: v, onAll: () => setState(() => _tab = 1)),
           ServiceTab(vehicle: v),
           CostsTab(vehicle: v),
         ],
       ),
-      floatingActionButton: switch (_tab) {
-        0 => FloatingActionButton.extended(
-          key: const Key('add-fill'),
-          icon: const Icon(Icons.local_gas_station),
-          label: const Text('Add fill-up'),
-          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => FillEditScreen(vehicle: v))),
-        ),
-        1 => FloatingActionButton.extended(
-          key: const Key('add-service'),
-          icon: const Icon(Icons.build),
-          label: const Text('Log service'),
-          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ServiceEditScreen(vehicle: v))),
-        ),
-        _ => null,
-      },
       bottomNavigationBar: AdDock(
+        add: switch (_tab) {
+          0 => DockedAdd(
+            buttonKey: const Key('add-fill'),
+            icon: Icons.local_gas_station,
+            label: 'Add fill-up',
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => FillEditScreen(vehicle: v))),
+          ),
+          1 => DockedAdd(
+            buttonKey: const Key('add-service'),
+            icon: Icons.build,
+            label: 'Log service',
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ServiceEditScreen(vehicle: v))),
+          ),
+          _ => const DockedAdd(buttonKey: Key('add-none'), icon: Icons.add, label: '', onPressed: null),
+        },
         child: NavigationBar(
           selectedIndex: _tab,
           onDestinationSelected: (i) => setState(() => _tab = i),
           destinations: const [
-            NavigationDestination(key: Key('tab-fuel'), icon: Icon(Icons.local_gas_station_outlined), label: 'Fuel'),
+            NavigationDestination(key: Key('tab-fuel'), icon: Icon(Icons.directions_car_outlined), selectedIcon: Icon(Icons.directions_car), label: 'Car'),
             NavigationDestination(key: Key('tab-service'), icon: Icon(Icons.build_outlined), label: 'Service'),
             NavigationDestination(key: Key('tab-costs'), icon: Icon(Icons.payments_outlined), label: 'Costs'),
           ],
@@ -119,9 +147,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 }
 
-class FuelTab extends ConsumerWidget {
-  const FuelTab({super.key, required this.vehicle});
+/// The first screen: what the car needs next, then how it drives.
+class CarTab extends ConsumerWidget {
+  const CarTab({super.key, required this.vehicle, required this.onAll});
   final Vehicle vehicle;
+  final VoidCallback onAll;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -129,85 +159,93 @@ class FuelTab extends ConsumerWidget {
     final eco = ref.watch(economyProvider(vehicle.id));
     final units = ref.watch(unitsProvider);
     final currency = ref.watch(coreSettingsProvider).currency;
+    final theme = Theme.of(context);
+    final top = [
+      NextUpPanel(vehicle: vehicle, onAll: onAll),
+      const ReminderCard(),
+    ];
     if (fills.isEmpty) {
-      return const EmptyState(
-        icon: Icons.local_gas_station_outlined,
-        scene: gaugeScene,
-        title: 'No fill-ups yet',
-        body: 'Fill the tank to the top and log it. Economy shows from the second full tank.',
+      return ListView(
+        key: const Key('car-list'),
+        padding: const EdgeInsets.only(bottom: 24),
+        children: [
+          ...top,
+          const SizedBox(height: 12),
+          const Center(child: SizedBox(width: 150, height: 110, child: AnimatedScene(paint: gaugeScene, aspectRatio: 150 / 110))),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(32, 4, 32, 0),
+            child: Column(
+              children: [
+                Text('No fill-ups yet', textAlign: TextAlign.center, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                const SizedBox(height: 4),
+                Text('Fill the tank to the top and log it. Fuel economy shows from the second full tank.', textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+              ],
+            ),
+          ),
+        ],
       );
     }
     final last = eco?.segments.isNotEmpty == true ? eco!.segments.last : null;
-    final theme = Theme.of(context);
     final brand = BrandColors.of(context);
     final byId = {for (final f in fills) '${f.id}': f};
     final hasEco = eco != null && eco.hasEconomy;
     return ListView(
-      padding: const EdgeInsets.only(bottom: 96),
+      key: const Key('car-list'),
+      padding: const EdgeInsets.only(bottom: 24),
       children: [
-        BrandPanel(
-          child: Column(
-            children: [
-              Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('AVERAGE ECONOMY', style: _overline(brand)),
-                    const SizedBox(height: 2),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        hasEco ? fmtEconomy(eco.totalVolumeMl, eco.totalDistanceM, units) : '–',
-                        key: const Key('avg-economy'),
-                        style: theme.textTheme.headlineMedium?.copyWith(
-                          color: brand.onBrand,
-                          fontWeight: FontWeight.w800,
+        ...top,
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Average economy', style: theme.textTheme.titleSmall),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          hasEco ? fmtEconomy(eco.totalVolumeMl, eco.totalDistanceM, units) : '–',
+                          key: const Key('avg-economy'),
+                          style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        _BrandChip(
-                          icon: Icons.local_gas_station_rounded,
-                          label: 'Last tank',
-                          value: last == null ? '–' : fmtEconomy(last.volumeMl, last.distanceM, units),
-                          valueKey: const Key('last-economy'),
-                        ),
-                        _BrandChip(
-                          icon: Icons.speed_rounded,
-                          label: 'Odometer',
-                          value: fmtDistance(ref.watch(currentOdometerProvider(vehicle.id)) ?? 0, units),
-                          valueKey: const Key('odometer'),
-                        ),
-                      ],
-                    ),
-                  ],
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          _FactChip(
+                            icon: Icons.local_gas_station_rounded,
+                            label: 'Last tank',
+                            value: last == null ? '–' : fmtEconomy(last.volumeMl, last.distanceM, units),
+                            valueKey: const Key('last-economy'),
+                          ),
+                          _FactChip(
+                            icon: Icons.speed_rounded,
+                            label: 'Odometer',
+                            value: fmtDistance(ref.watch(currentOdometerProvider(vehicle.id)) ?? 0, units),
+                            valueKey: const Key('odometer'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              SizedBox(
-                width: 112,
-                height: 92,
-                child: AnimatedScene(
-                  paint: economyGaugeScene(score: _score(eco, last), ink: brand.onBrand),
-                  aspectRatio: 112 / 92,
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 104,
+                  height: 86,
+                  child: AnimatedScene(
+                    paint: economyGaugeScene(score: _score(eco, last), ink: theme.colorScheme.onSurface),
+                    aspectRatio: 104 / 86,
+                  ),
                 ),
-              ),
-            ],
-          ),
-              const SizedBox(height: 6),
-              const SizedBox(
-                height: 44,
-                width: double.infinity,
-                child: AnimatedScene(paint: roadStripScene, aspectRatio: 7, loop: Duration(seconds: 7)),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         if (eco != null && eco.segments.isNotEmpty)
@@ -270,13 +308,6 @@ class FuelTab extends ConsumerWidget {
     );
   }
 
-  static TextStyle _overline(BrandColors brand) => TextStyle(
-    color: brand.onBrand.withValues(alpha: 0.75),
-    fontSize: 11,
-    fontWeight: FontWeight.w700,
-    letterSpacing: 1.2,
-  );
-
   String _subtitle(FillUp f, EconomyResult? eco, Units units) {
     final parts = [fmtVolume(f.volumeMl, units)];
     final seg = eco?.segmentEndingAt('${f.id}');
@@ -296,8 +327,8 @@ double _score(EconomyResult? eco, Segment? last) {
   return (0.5 + (mine / avg - 1) * 1.25).clamp(0.08, 0.95);
 }
 
-class _BrandChip extends StatelessWidget {
-  const _BrandChip({required this.icon, required this.label, required this.value, this.valueKey});
+class _FactChip extends StatelessWidget {
+  const _FactChip({required this.icon, required this.label, required this.value, this.valueKey});
   final IconData icon;
   final String label;
   final String value;
@@ -305,14 +336,14 @@ class _BrandChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final brand = BrandColors.of(context);
+    final scheme = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(color: brand.onBrand.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(99)),
+      decoration: BoxDecoration(color: scheme.primary.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(16)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: brand.onBrand),
+          Icon(icon, size: 14, color: scheme.onSurface),
           const SizedBox(width: 5),
           // On a narrow phone with long units (miles, mpg) the value moves under
           // its label instead of running off the chip.
@@ -320,11 +351,11 @@ class _BrandChip extends StatelessWidget {
             child: Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text('$label ', style: TextStyle(color: brand.onBrand.withValues(alpha: 0.8), fontSize: 12)),
+                Text('$label ', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
                 Text(
                   value,
                   key: valueKey,
-                  style: TextStyle(color: brand.onBrand, fontWeight: FontWeight.w800, fontSize: 12),
+                  style: TextStyle(color: scheme.onSurface, fontWeight: FontWeight.w800, fontSize: 12),
                 ),
               ],
             ),

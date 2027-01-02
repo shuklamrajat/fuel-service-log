@@ -3,6 +3,8 @@ import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/engine.dart';
+import '../domain/next_up.dart';
+import '../ui/format.dart';
 import 'database.dart';
 
 export 'database.dart';
@@ -14,7 +16,7 @@ final fuelDbProvider = Provider<FuelDb>((ref) {
 });
 
 /// The version name in pubspec.yaml, written into backups and shown under About.
-const fuelAppVersion = '0.2.0';
+const fuelAppVersion = '0.3.0';
 
 /// Backup and restore of everything in the app (Settings > Backup and restore).
 final fuelBackupProvider = Provider<CoreBackup>(
@@ -253,4 +255,62 @@ final currentOdometerProvider = Provider.family<int?, int>((ref, id) {
     if (best == null || o > best) best = o;
   }
   return best;
+});
+
+/// Every odometer reading of a car, or null while its data is being read.
+final readingsProvider = Provider.family<List<({DateTime date, int odometerM})>?, int>((ref, id) {
+  final fills = ref.watch(fillsProvider(id)).value, svcs = ref.watch(servicesProvider(id)).value;
+  if (fills == null || svcs == null) return null;
+  return [
+    for (final f in fills) (date: f.date, odometerM: f.odometerM),
+    for (final s in svcs)
+      if (s.odometerM != null) (date: s.date, odometerM: s.odometerM!),
+  ];
+});
+
+/// What a car needs, the soonest first. Null while its data is being read.
+final nextUpsProvider = Provider.family<List<NextUp>?, int>((ref, id) {
+  ref.watch(reminderPulseProvider);
+  final readings = ref.watch(readingsProvider(id)), rs = ref.watch(remindersProvider(id)).value;
+  if (readings == null || rs == null) return null;
+  final now = ref.read(clockProvider)();
+  return inOrder([
+    for (final r in rs)
+      nextUpFor(
+        id: r.id,
+        title: r.title,
+        intervalDays: r.intervalDays,
+        intervalM: r.intervalM,
+        lastDoneDate: r.lastDoneDate,
+        lastDoneOdometerM: r.lastDoneOdometerM,
+        readings: readings,
+        now: now,
+      ),
+  ]);
+});
+
+/// Every car's services, not only the one on screen.
+final fuelRemindersOverride = reminderPlanProvider.overrideWith((ref) {
+  ref.watch(reminderPulseProvider);
+  final cars = ref.watch(vehiclesProvider).value;
+  if (cars == null) return ReminderPlan.loading;
+  final units = ref.watch(unitsProvider);
+  final now = ref.read(clockProvider)();
+  final upcoming = <PhoneReminder>[];
+  final stillTrue = <String>{};
+  for (final v in cars) {
+    final items = ref.watch(nextUpsProvider(v.id));
+    if (items == null) return ReminderPlan.loading;
+    final p = servicePlan(
+      vehicleId: v.id,
+      vehicle: v.name,
+      items: items,
+      day: shortDate,
+      distance: (m) => fmtDistance(m, units),
+      now: now,
+    );
+    upcoming.addAll(p.upcoming);
+    stillTrue.addAll(p.stillTrue);
+  }
+  return ReminderPlan(upcoming, stillTrue: stillTrue);
 });

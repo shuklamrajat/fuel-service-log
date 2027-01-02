@@ -496,3 +496,84 @@ void roadStripScene(Canvas c, Size s, SceneFrame f) {
   }
   if (arrive > 0.02) _car(c, Offset(x, road.top + h * 0.2), carW * arrive, f, spin: f.loop * 30, bounce: bounce, body: _orange);
 }
+
+/// The first screen's road: the car drives up to where it is in the service
+/// interval ([used], 0 to 1). The notepad waits at the flag with its wrench,
+/// and waves when the car has arrived.
+ScenePaint roadToServiceScene(double used) => (Canvas c, Size s, SceneFrame f) {
+  final w = s.width, h = s.height;
+  final drive = phase(f.intro, 0.05, 0.85, Curves.easeInOutCubic);
+  final at = used.clamp(0.0, 1.0) * drive;
+  c.save();
+  c.clipRRect(RRect.fromRectAndRadius(Offset.zero & s, const Radius.circular(18)));
+  // Hills that slide past while it drives.
+  for (final (amp, y, speed, alpha) in [(0.2, 0.5, 0.4, 0.10), (0.16, 0.62, 0.9, 0.14)]) {
+    final p = Path()..moveTo(0, h);
+    for (var x = 0.0; x <= w; x += 6) {
+      p.lineTo(x, h * y - h * amp * (math.sin((x / w * 3 + at * speed * 2 + f.loop * 0.0) * math.pi) * 0.5 + 0.5));
+    }
+    p
+      ..lineTo(w, h)
+      ..close();
+    c.drawPath(p, Ink2.fill(Colors.white.withValues(alpha: alpha)));
+  }
+  final road = Rect.fromLTWH(0, h * 0.74, w, h * 0.2);
+  c.drawRect(road, Ink2.fill(Colors.black.withValues(alpha: 0.28)));
+  for (var x = 10.0; x < w; x += 30) {
+    c.drawLine(Offset(x, road.center.dy), Offset(x + 15, road.center.dy), Ink2.stroke(const Color(0xFFFFE082).withValues(alpha: 0.75), 2.5));
+  }
+  // The flag at the service point.
+  final here = used >= 1 && f.intro > 0.8;
+  final fx = w - h * 0.42;
+  final top = h * 0.1, foot = road.top + 2;
+  c.drawLine(Offset(fx, top), Offset(fx, foot), Ink2.stroke(Colors.white, 3));
+  final wave = 3 * math.sin(f.loop * 8 * math.pi);
+  c.drawPath(
+    Path()
+      ..moveTo(fx, top)
+      ..quadraticBezierTo(fx - h * 0.16, top + h * 0.02 + wave, fx - h * 0.34, top + h * 0.1)
+      ..quadraticBezierTo(fx - h * 0.16, top + h * 0.16 + wave, fx, top + h * 0.24)
+      ..close(),
+    Ink2.fill(_orange),
+  );
+  final hop = here ? (math.sin(f.loop * 12 * math.pi).abs()) * h * 0.05 : 0.0;
+  wrenchnote(
+    c,
+    Offset(w - h * 0.2, road.top - h * 0.19 - hop),
+    h * 0.44 * phase(f.intro, 0.45, 0.75, Curves.easeOutBack),
+    f,
+    tilt: here ? 0.14 * math.sin(f.loop * 12 * math.pi) : 0.03 * f.wave(),
+    blink: _blink(f.loop),
+  );
+  // The car, and a puff behind it while it moves.
+  final carW = h * 0.82;
+  final from = carW * 0.58, to = fx - carW * 0.56;
+  final x = from + (to - from) * at;
+  final moving = drive > 0 && drive < 1;
+  if (moving) {
+    for (var i = 0; i < 3; i++) {
+      final t = (f.intro * 9 + i / 3) % 1;
+      c.drawCircle(Offset(x - carW * 0.55 - t * 14, road.top - t * 5), 2 + 3 * t, Ink2.fill(Colors.white.withValues(alpha: 0.45 * (1 - t))));
+    }
+  }
+  final idle = moving ? 0.0 : math.sin(f.loop * 30 * math.pi) * 0.5;
+  _car(c, Offset(x, road.center.dy + h * 0.05), carW, f, spin: at * 6, bounce: idle, body: _orange);
+  c.restore();
+};
+
+/// Before anything is set up: the car on a lift, going gently up and down,
+/// with the notepad looking on.
+void liftScene(Canvas c, Size s, SceneFrame f) {
+  final w = s.width, h = s.height;
+  final up = phase(f.intro, 0.15, 0.7, Curves.easeInOutCubic) * (0.86 + 0.14 * f.wave());
+  final floor = h * 0.9;
+  c.drawLine(Offset(w * 0.06, floor), Offset(w * 0.94, floor), Ink2.stroke(Colors.white.withValues(alpha: 0.5), 3));
+  final deck = floor - h * 0.1 - h * 0.28 * up;
+  final cx = w * 0.42;
+  for (final side in [-1.0, 1.0]) {
+    c.drawLine(Offset(cx - side * h * 0.3, floor - 3), Offset(cx + side * h * 0.3, deck), Ink2.stroke(Colors.white.withValues(alpha: 0.65), 4));
+  }
+  Ink2.rrect(c, Rect.fromCenter(center: Offset(cx, deck), width: h * 0.95, height: h * 0.05), 3, Ink2.fill(Colors.white));
+  _car(c, Offset(cx, deck + h * 0.02), h * 0.82, f, body: _orange);
+  wrenchnote(c, Offset(w * 0.82, floor - h * 0.28), h * 0.5 * phase(f.intro, 0.4, 0.8, Curves.easeOutBack), f, tilt: -0.05 + 0.05 * f.wave(0.3), blink: _blink(f.loop));
+}

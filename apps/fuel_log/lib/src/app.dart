@@ -12,7 +12,7 @@ const featureExport = 'export';
 const fuelConfig = AppConfig(
   version: fuelAppVersion,
   appName: 'Wrenchnote',
-  tagline: 'Fuel economy, costs and service reminders',
+  tagline: 'What your car needs next, and what it costs',
   privacyPolicyUrl: 'https://shuklamrajat.github.io/widdle-privacy/wrenchnote/',
   androidPackage: 'com.studioswiddle.wrenchnote',
   storeProductId: 'wrenchnote_pro_annual',
@@ -20,19 +20,25 @@ const fuelConfig = AppConfig(
   accentColor: Color(0xFFFF7043),
   gradientEndColor: Color(0xFF1A237E),
   paywallScene: fleetProScene,
+  reminders: ReminderCopy(
+    cardTitle: 'Want a nudge before it’s due?',
+    cardBody: 'A week ahead and on the day, or when you’re likely near the distance.',
+    what: 'A nudge a week before a service is due, and on the day',
+    nothingYet: 'On. Add a service reminder and we’ll tell you in time.',
+  ),
   logo: wrenchnoteLogo,
   onboarding: [
+    OnboardingPage(
+      icon: Icons.build_outlined,
+      scene: serviceScene,
+      title: 'Know what your car needs next',
+      body: 'Oil, tires, inspection: the first screen shows what comes next, by date or by distance, whichever is sooner.',
+    ),
     OnboardingPage(
       icon: Icons.local_gas_station_outlined,
       scene: fillUpScene,
       title: 'Log fill-ups in seconds',
       body: 'Odometer, amount and price. Partial fills and forgotten ones are handled so your economy stays honest.',
-    ),
-    OnboardingPage(
-      icon: Icons.build_outlined,
-      scene: serviceScene,
-      title: 'Never miss a service',
-      body: 'Oil, tires, inspection: get told when they are due by date or by distance, whichever comes first.',
     ),
     OnboardingPage(
       icon: Icons.lock_outline,
@@ -42,6 +48,12 @@ const fuelConfig = AppConfig(
     ),
   ],
   tour: [
+    TourStep(
+      target: 'next-up|next-up-start',
+      icon: Icons.flag_outlined,
+      title: 'What’s next',
+      body: 'The next thing your car needs, and how close it is. Pick a first job here, like an oil change.',
+    ),
     TourStep(
       target: 'add-fill',
       icon: Icons.local_gas_station_outlined,
@@ -58,7 +70,7 @@ const fuelConfig = AppConfig(
       target: 'tab-service',
       icon: Icons.build_outlined,
       title: 'Service history',
-      body: 'Oil changes, tyres and repairs, with reminders before the next one is due.',
+      body: 'Oil changes, tires and repairs, with reminders before the next one is due.',
     ),
     TourStep(
       target: 'tab-costs',

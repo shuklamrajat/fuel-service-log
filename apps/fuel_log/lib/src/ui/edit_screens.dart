@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/repository.dart';
 import '../domain/engine.dart';
 import 'date_field.dart';
+import '../domain/next_up.dart';
 import 'format.dart';
 
 String _num(double v, int decimals) {
@@ -137,7 +138,7 @@ class _FillEditScreenState extends ConsumerState<FillEditScreen> {
     super.initState();
     final f = widget.fill;
     final u = ref.read(unitsProvider);
-    _date = TextEditingController(text: isoDate(f?.date ?? ref.read(clockProvider)()));
+    _date = TextEditingController(text: PhoneFormat.current.input(f?.date ?? ref.read(clockProvider)()));
     _odo = TextEditingController(text: f == null ? '' : _num(distanceIn(f.odometerM, u.distance), 1));
     _vol = TextEditingController(text: f == null ? '' : _num(volumeIn(f.volumeMl, u.volume), 3));
     _cost = TextEditingController(text: f == null ? '' : Money.plain(f.costCents));
@@ -164,7 +165,7 @@ class _FillEditScreenState extends ConsumerState<FillEditScreen> {
           FillUpsCompanion(
             id: isNew ? const Value.absent() : Value(widget.fill!.id),
             vehicleId: Value(widget.vehicle.id),
-            date: Value(parseIsoDate(_date.text)!),
+            date: Value(PhoneFormat.current.parseInput(_date.text)!),
             odometerM: Value(metresFrom(parseNumber(_odo.text)!, u.distance)),
             volumeMl: Value(mlFrom(parseNumber(_vol.text)!, u.volume)),
             costCents: Value(Money.parse(_cost.text)!),
@@ -316,9 +317,12 @@ class _FillEditScreenState extends ConsumerState<FillEditScreen> {
 // ---------------- service ----------------
 
 class ServiceEditScreen extends ConsumerStatefulWidget {
-  const ServiceEditScreen({super.key, required this.vehicle, this.service});
+  const ServiceEditScreen({super.key, required this.vehicle, this.service, this.title});
   final Vehicle vehicle;
   final Service? service;
+
+  /// What was done, already filled in when it was tapped as done.
+  final String? title;
 
   @override
   ConsumerState<ServiceEditScreen> createState() => _ServiceEditScreenState();
@@ -339,9 +343,9 @@ class _ServiceEditScreenState extends ConsumerState<ServiceEditScreen> {
     super.initState();
     final s = widget.service;
     final u = ref.read(unitsProvider);
-    _date = TextEditingController(text: isoDate(s?.date ?? ref.read(clockProvider)()));
+    _date = TextEditingController(text: PhoneFormat.current.input(s?.date ?? ref.read(clockProvider)()));
     _odo = TextEditingController(text: s?.odometerM == null ? '' : _num(distanceIn(s!.odometerM!, u.distance), 1));
-    _title = TextEditingController(text: s?.title ?? '');
+    _title = TextEditingController(text: s?.title ?? widget.title ?? '');
     _cost = TextEditingController(text: s == null ? '' : Money.plain(s.costCents));
     _note = TextEditingController(text: s?.note ?? '');
     for (final c in [_date, _odo, _title, _cost, _note]) {
@@ -370,7 +374,7 @@ class _ServiceEditScreenState extends ConsumerState<ServiceEditScreen> {
           ServicesCompanion(
             id: widget.service == null ? const Value.absent() : Value(widget.service!.id),
             vehicleId: Value(widget.vehicle.id),
-            date: Value(parseIsoDate(_date.text)!),
+            date: Value(PhoneFormat.current.parseInput(_date.text)!),
             odometerM: Value(odo == null ? null : metresFrom(odo, u.distance)),
             title: Value(_title.text.trim()),
             costCents: Value(Money.parse(_cost.text.isEmpty ? '0' : _cost.text)!),
@@ -471,9 +475,12 @@ class _ServiceEditScreenState extends ConsumerState<ServiceEditScreen> {
 // ---------------- reminder ----------------
 
 class ReminderEditScreen extends ConsumerStatefulWidget {
-  const ReminderEditScreen({super.key, required this.vehicle, this.reminder});
+  const ReminderEditScreen({super.key, required this.vehicle, this.reminder, this.start});
   final Vehicle vehicle;
   final Reminder? reminder;
+
+  /// What a new one starts with, from the first screen's suggestions.
+  final CommonJob? start;
 
   @override
   ConsumerState<ReminderEditScreen> createState() => _ReminderEditScreenState();
@@ -493,10 +500,14 @@ class _ReminderEditScreenState extends ConsumerState<ReminderEditScreen> {
     final r = widget.reminder;
     final u = ref.read(unitsProvider);
     final odo = ref.read(currentOdometerProvider(widget.vehicle.id));
-    _title = TextEditingController(text: r?.title ?? '');
-    _days = TextEditingController(text: r?.intervalDays?.toString() ?? '');
-    _dist = TextEditingController(text: r?.intervalM == null ? '' : _num(distanceIn(r!.intervalM!, u.distance), 0));
-    _lastDate = TextEditingController(text: isoDate(r?.lastDoneDate ?? ref.read(clockProvider)()));
+    final start = widget.start;
+    _title = TextEditingController(text: r?.title ?? start?.title ?? '');
+    _days = TextEditingController(text: (r == null ? start?.days : r.intervalDays)?.toString() ?? '');
+    final startDist = u.distance == DistanceUnit.mi ? start?.miles : start?.km;
+    _dist = TextEditingController(
+      text: r == null ? startDist?.toString() ?? '' : (r.intervalM == null ? '' : _num(distanceIn(r.intervalM!, u.distance), 0)),
+    );
+    _lastDate = TextEditingController(text: PhoneFormat.current.input(r?.lastDoneDate ?? ref.read(clockProvider)()));
     final lastOdo = r == null ? odo : r.lastDoneOdometerM;
     _lastOdo = TextEditingController(text: lastOdo == null ? '' : _num(distanceIn(lastOdo, u.distance), 0));
     for (final c in [_title, _days, _dist, _lastDate, _lastOdo]) {
@@ -519,7 +530,7 @@ class _ReminderEditScreenState extends ConsumerState<ReminderEditScreen> {
             title: Value(_title.text.trim()),
             intervalDays: Value(int.tryParse(_days.text.trim())),
             intervalM: Value(dist == null ? null : metresFrom(dist, u.distance)),
-            lastDoneDate: Value(parseIsoDate(_lastDate.text)!),
+            lastDoneDate: Value(PhoneFormat.current.parseInput(_lastDate.text)!),
             lastDoneOdometerM: Value(lastOdo == null ? null : metresFrom(lastOdo, u.distance)),
           ),
         );

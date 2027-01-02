@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/repository.dart';
 import '../domain/engine.dart';
+import '../domain/next_up.dart';
 import 'edit_screens.dart';
 import 'format.dart';
 
@@ -30,14 +31,16 @@ class ServiceTab extends ConsumerWidget {
     final currency = ref.watch(coreSettingsProvider).currency;
     final theme = Theme.of(context);
 
-    final sorted = [...reminders]
-      ..sort((a, b) => statusOf(b, now, odo).state.index - statusOf(a, now, odo).state.index);
+    // The same order as the first screen: what comes first, first.
+    final order = [for (final x in ref.watch(nextUpsProvider(vehicle.id)) ?? const <NextUp>[]) x.id];
+    final sorted = [...reminders]..sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 
     final brand = BrandColors.of(context);
     var i = 0;
     return ListView(
-      padding: const EdgeInsets.only(bottom: 96),
+      padding: const EdgeInsets.only(bottom: 24),
       children: [
+        const ReminderCard(),
         const SectionHeader('Reminders'),
         for (final r in sorted)
           Builder(

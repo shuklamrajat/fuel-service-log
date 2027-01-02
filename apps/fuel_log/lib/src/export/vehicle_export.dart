@@ -116,7 +116,7 @@ Future<Uint8List> buildVehiclePdf(
   String m(int cents) => Money.format(cents, currency: currency);
   return buildPdfReport(
     title: 'Vehicle history: ${v.name}',
-    meta: [if (v.details.isNotEmpty) v.details, 'Period: $period', 'Generated ${isoDate(now)}'],
+    meta: [if (v.details.isNotEmpty) v.details, 'Period: $period', 'Generated ${niceDate(now)}'],
     summary: [
       ('Fuel cost', m(c.fuelCents)),
       ('Service cost', m(c.serviceCents)),
@@ -133,7 +133,7 @@ Future<Uint8List> buildVehiclePdf(
         rows: [
           for (final f in c.fills)
             [
-              isoDate(f.date),
+              niceDate(f.date),
               fmtDistance(f.odometerM, u),
               '${fmtVolume(f.volumeMl, u)}${f.isFull ? '' : ' (partial)'}',
               m(f.costCents),
@@ -149,7 +149,7 @@ Future<Uint8List> buildVehiclePdf(
         columnAlignRight: const {1, 3},
         rows: [
           for (final s in c.services)
-            [isoDate(s.date), s.odometerM == null ? '' : fmtDistance(s.odometerM!, u), s.title, m(s.costCents)],
+            [niceDate(s.date), s.odometerM == null ? '' : fmtDistance(s.odometerM!, u), s.title, m(s.costCents)],
         ],
       ),
     ],

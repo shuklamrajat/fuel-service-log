@@ -2,6 +2,8 @@
 // See docs/engine-failure-modes.md.
 import 'dart:math' as math;
 
+import 'package:app_core/app_core.dart' show PhoneFormat;
+
 // ---------- units ----------
 
 enum DistanceUnit { km, mi }
@@ -166,16 +168,14 @@ String? validateOdometer(Iterable<OdoReading> existing, DateTime date, int odome
     if (e.id == ignoreId) continue;
     final d = _day(e.date);
     if (d.isBefore(day) && e.odometerM >= odometerM) {
-      return 'That is not more than the reading on ${_iso(d)}. Check the odometer or the date.';
+      return 'That is not more than the reading on ${PhoneFormat.current.date(d)}. Check the odometer or the date.';
     }
     if (d.isAfter(day) && e.odometerM <= odometerM) {
-      return 'That is not less than the reading on ${_iso(d)}. Check the odometer or the date.';
+      return 'That is not less than the reading on ${PhoneFormat.current.date(d)}. Check the odometer or the date.';
     }
   }
   return null;
 }
-
-String _iso(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
 // ---------- reminders ----------
 
