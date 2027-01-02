@@ -1,0 +1,282 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/fuel-service-log/fuel-service-log/out/.dd/Build/Products/ReminderProof_iphonesimulator26.5-arm64.xctestrun -destination id=A803448A-CD40-4458-9DFF-713BB40803A6 "-only-testing:ReminderProof/ReminderProof/test2FixInSettings"
+
+2027-01-02 08:34:40.229 xcodebuild[31915:94961] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 08:34:40.276 xcodebuild[31915:94961] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 08:34:40.597 xcodebuild[31915:94961] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:A803448A-CD40-4458-9DFF-713BB40803A6, OS:26.5, name:reminders-wrenchnote }
+{ platform:iOS Simulator, arch:x86_64, id:A803448A-CD40-4458-9DFF-713BB40803A6, OS:26.5, name:reminders-wrenchnote }
+2027-01-02 08:34:51.585 xcodebuild[31915:94961] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 08:34:51.785 xcodebuild[31915:94961] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 08:35:01.868368+0200 ReminderProof-Runner[32922:97534] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 08:35:05.321.
+Test Suite 'ReminderProof.xctest' started at 2027-01-02 08:35:05.325.
+Test Suite 'ReminderProof' started at 2027-01-02 08:35:05.325.
+Test Case '-[ReminderProof.ReminderProof test2FixInSettings]' started.
+    t =     0.00s Start Test at 2027-01-02 08:35:05.326
+    t =     0.36s Set Up
+    t =     0.36s Open com.apple.Preferences
+    t =     0.36s     Launch com.apple.Preferences
+    t =     2.66s         Setting up automation session
+objc[32922]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107454310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106910398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     5.05s         Wait for com.apple.Preferences to idle
+    t =    17.61s Open com.studioswiddle.wrenchnote
+    t =    17.62s     Launch com.studioswiddle.wrenchnote
+    t =    17.62s         Terminate com.studioswiddle.wrenchnote:30848
+    t =    20.12s         Setting up automation session
+    t =    20.54s         Wait for com.studioswiddle.wrenchnote to idle
+    t =    34.90s Waiting 3.0s for Any (First Match) to exist
+    t =    35.98s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    35.99s         Checking existence of `Any (First Match)`
+    t =    36.05s Checking existence of `Any (First Match)`
+    t =    36.06s Find the Any (First Match)
+    t =    36.18s Checking existence of `"Settings" Button`
+    t =    36.23s Find the "Settings" Button
+    t =    36.38s Checking existence of `"Settings" Button`
+    t =    36.39s Find the "Settings" Button
+    t =    36.43s Checking existence of `"Settings" Button`
+    t =    36.59s Find the "Settings" Button
+    t =    36.64s Checking existence of `"Settings" Button`
+    t =    36.65s Find the "Settings" Button
+    t =    36.71s Checking existence of `"Settings" Button`
+    t =    36.73s Find the "Settings" Button
+    t =    37.01s Checking existence of `"Settings" Button`
+    t =    37.05s Find the "Settings" Button
+    t =    37.24s Checking existence of `"Settings" Button`
+    t =    37.29s Find the "Settings" Button
+    t =    37.55s Checking existence of `"Settings" Button`
+    t =    37.69s Tap "Settings" Button
+    t =    37.69s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    37.71s     Find the "Settings" Button
+    t =    37.74s     Check for interrupting elements affecting "Settings" Button
+    t =    38.06s     Synthesize event
+    t =    38.42s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    40.47s Waiting 5.0s for Any (First Match) to exist
+    t =    41.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    41.54s         Checking existence of `Any (First Match)`
+    t =    41.85s Waiting 3.0s for Any (First Match) to exist
+    t =    42.90s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.90s         Checking existence of `Any (First Match)`
+    t =    42.92s Checking existence of `Any (First Match)`
+    t =    42.94s Find the Any (First Match)
+    t =    43.01s Checking existence of `"Open iPhone Settings" Button`
+    t =    43.03s Find the "Open iPhone Settings" Button
+    t =    43.07s Checking existence of `"Open iPhone Settings" Button`
+    t =    43.09s Find the "Open iPhone Settings" Button
+    t =    43.13s Checking existence of `"Open iPhone Settings" Button`
+    t =    43.16s Find the "Open iPhone Settings" Button
+    t =    43.26s Checking existence of `"Open iPhone Settings" Button`
+    t =    43.30s Find the "Open iPhone Settings" Button
+    t =    43.39s Checking existence of `"Open iPhone Settings" Button`
+    t =    43.42s Find the "Open iPhone Settings" Button
+    t =    43.54s Checking existence of `"Open iPhone Settings" Button`
+    t =    43.58s Find the "Open iPhone Settings" Button
+    t =    43.66s Checking existence of `"Open iPhone Settings" Button`
+    t =    43.68s Find the "Open iPhone Settings" Button
+    t =    43.74s Checking existence of `"Open iPhone Settings" Button`
+    t =    43.77s Tap "Open iPhone Settings" Button
+    t =    43.77s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    43.77s     Find the "Open iPhone Settings" Button
+    t =    43.79s     Check for interrupting elements affecting "Open iPhone Settings" Button
+    t =    43.85s     Synthesize event
+    t =    44.65s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    45.36s Wait for com.apple.Preferences to become Running Foreground
+    t =    48.51s Waiting 8.0s for Switch (First Match) to exist
+    t =    49.54s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    49.54s         Checking existence of `Switch (First Match)`
+    t =    49.79s         Capturing element debug description
+    t =    50.54s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    50.54s         Checking existence of `Switch (First Match)`
+    t =    50.60s         Capturing element debug description
+    t =    51.53s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    51.53s         Checking existence of `Switch (First Match)`
+    t =    51.65s         Capturing element debug description
+    t =    52.58s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    52.58s         Checking existence of `Switch (First Match)`
+    t =    52.67s         Capturing element debug description
+    t =    53.53s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    53.54s         Checking existence of `Switch (First Match)`
+    t =    53.60s         Capturing element debug description
+    t =    54.55s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    54.55s         Checking existence of `Switch (First Match)`
+    t =    54.62s         Capturing element debug description
+    t =    55.57s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    55.57s         Checking existence of `Switch (First Match)`
+    t =    55.67s         Capturing element debug description
+    t =    56.52s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    56.52s         Checking existence of `Switch (First Match)`
+    t =    56.62s         Capturing element debug description
+    t =    56.62s     Checking existence of `Switch (First Match)`
+    t =    56.68s Collecting debug information to assist test failure triage
+    t =    56.68s     Requesting snapshot of accessibility hierarchy for app with pid 32962
+    t =    56.91s Checking existence of `Any (First Match)`
+    t =    57.02s Swipe up Application 'com.apple.Preferences'
+    t =    57.02s     Wait for com.apple.Preferences to idle
+    t =    57.02s     Find the Application 'com.apple.Preferences'
+    t =    57.06s     Check for interrupting elements affecting "Settings" Application
+    t =    57.12s     Synthesize event
+    t =    57.63s     Wait for com.apple.Preferences to idle
+    t =    59.62s Checking existence of `Any (First Match)`
+    t =    59.79s Find the Any (First Match)
+    t =    59.96s Checking existence of `"com.apple.settings.apps" Button`
+    t =    60.02s Find the "com.apple.settings.apps" Button
+    t =    60.11s Checking existence of `"com.apple.settings.apps" Button`
+    t =    60.16s Find the "com.apple.settings.apps" Button
+    t =    60.23s Checking existence of `"com.apple.settings.apps" Button`
+    t =    60.27s Find the "com.apple.settings.apps" Button
+    t =    60.34s Checking existence of `"com.apple.settings.apps" Button`
+    t =    60.41s Find the "com.apple.settings.apps" Button
+    t =    60.50s Checking existence of `"com.apple.settings.apps" Button`
+    t =    60.56s Tap "com.apple.settings.apps" Button
+    t =    60.56s     Wait for com.apple.Preferences to idle
+    t =    60.57s     Find the "com.apple.settings.apps" Button
+    t =    60.64s     Check for interrupting elements affecting "com.apple.settings.apps" Button
+    t =    60.74s     Synthesize event
+    t =    61.04s     Wait for com.apple.Preferences to idle
+    t =    66.16s Waiting 8.0s for Switch (First Match) to exist
+    t =    67.18s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    67.18s         Checking existence of `Switch (First Match)`
+    t =    67.39s         Capturing element debug description
+    t =    68.22s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    68.22s         Checking existence of `Switch (First Match)`
+    t =    68.33s         Capturing element debug description
+    t =    69.18s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    69.18s         Checking existence of `Switch (First Match)`
+    t =    69.25s         Capturing element debug description
+    t =    70.20s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    70.20s         Checking existence of `Switch (First Match)`
+    t =    70.30s         Capturing element debug description
+    t =    71.24s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    71.25s         Checking existence of `Switch (First Match)`
+    t =    71.30s         Capturing element debug description
+    t =    72.20s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    72.20s         Checking existence of `Switch (First Match)`
+    t =    72.27s         Capturing element debug description
+    t =    73.20s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    73.20s         Checking existence of `Switch (First Match)`
+    t =    73.37s         Capturing element debug description
+    t =    74.16s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    74.16s         Checking existence of `Switch (First Match)`
+    t =    74.28s         Capturing element debug description
+    t =    74.29s     Checking existence of `Switch (First Match)`
+    t =    74.36s Collecting debug information to assist test failure triage
+    t =    74.36s     Requesting snapshot of accessibility hierarchy for app with pid 32962
+    t =    74.52s Checking existence of `Any (First Match)`
+    t =    74.59s Swipe up Application 'com.apple.Preferences'
+    t =    74.59s     Wait for com.apple.Preferences to idle
+    t =    74.59s     Find the Application 'com.apple.Preferences'
+    t =    74.63s     Check for interrupting elements affecting "Settings" Application
+    t =    74.69s     Synthesize event
+    t =    75.20s     Wait for com.apple.Preferences to idle
+    t =    77.31s Checking existence of `Any (First Match)`
+    t =    77.47s Swipe up Application 'com.apple.Preferences'
+    t =    77.47s     Wait for com.apple.Preferences to idle
+    t =    77.47s     Find the Application 'com.apple.Preferences'
+    t =    77.54s     Check for interrupting elements affecting "Settings" Application
+    t =    77.59s     Synthesize event
+    t =    78.08s     Wait for com.apple.Preferences to idle
+    t =    79.46s Checking existence of `Any (First Match)`
+    t =    79.57s Find the Any (First Match)
+    t =    79.65s Checking existence of `"com.studioswiddle.wrenchnote" Button`
+    t =    79.72s Find the "com.studioswiddle.wrenchnote" Button
+    t =    79.86s Checking existence of `"com.studioswiddle.wrenchnote" Button`
+    t =    79.93s Find the "com.studioswiddle.wrenchnote" Button
+    t =    80.00s Checking existence of `"com.studioswiddle.wrenchnote" Button`
+    t =    80.08s Find the "com.studioswiddle.wrenchnote" Button
+    t =    80.15s Checking existence of `"com.studioswiddle.wrenchnote" Button`
+    t =    80.20s Tap "com.studioswiddle.wrenchnote" Button
+    t =    80.20s     Wait for com.apple.Preferences to idle
+    t =    80.21s     Find the "com.studioswiddle.wrenchnote" Button
+    t =    80.27s     Check for interrupting elements affecting "com.studioswiddle.wrenchnote" Button
+    t =    80.36s     Synthesize event
+    t =    80.66s     Wait for com.apple.Preferences to idle
+    t =    85.78s Waiting 8.0s for Switch (First Match) to exist
+    t =    86.81s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    86.81s         Checking existence of `Switch (First Match)`
+    t =    86.89s         Capturing element debug description
+    t =    87.80s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    87.80s         Checking existence of `Switch (First Match)`
+    t =    87.87s         Capturing element debug description
+    t =    88.80s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    88.80s         Checking existence of `Switch (First Match)`
+    t =    88.85s         Capturing element debug description
+    t =    89.80s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    89.80s         Checking existence of `Switch (First Match)`
+    t =    89.85s         Capturing element debug description
+    t =    90.85s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    90.86s         Checking existence of `Switch (First Match)`
+    t =    90.92s         Capturing element debug description
+    t =    91.86s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    91.87s         Checking existence of `Switch (First Match)`
+    t =    91.94s         Capturing element debug description
+    t =    92.80s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    92.80s         Checking existence of `Switch (First Match)`
+    t =    92.87s         Capturing element debug description
+    t =    93.80s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    93.80s         Checking existence of `Switch (First Match)`
+    t =    93.86s         Capturing element debug description
+    t =    93.86s     Checking existence of `Switch (First Match)`
+    t =    93.92s Collecting debug information to assist test failure triage
+    t =    93.92s     Requesting snapshot of accessibility hierarchy for app with pid 32962
+    t =    94.02s Checking existence of `Any (First Match)`
+    t =    94.10s Find the Any (First Match)
+    t =    94.20s Checking existence of `"NOTIFICATIONS" Button`
+    t =    94.28s Find the "NOTIFICATIONS" Button
+    t =    94.39s Checking existence of `"NOTIFICATIONS" Button`
+    t =    94.45s Find the "NOTIFICATIONS" Button
+    t =    94.53s Checking existence of `"NOTIFICATIONS" Button`
+    t =    94.60s Find the "NOTIFICATIONS" Button
+    t =    94.68s Checking existence of `"NOTIFICATIONS" Button`
+    t =    94.75s Find the "NOTIFICATIONS" Button
+    t =    94.85s Checking existence of `"NOTIFICATIONS" Button`
+    t =    94.93s Find the "NOTIFICATIONS" Button
+    t =    95.01s Checking existence of `"NOTIFICATIONS" Button`
+    t =    95.06s Tap "NOTIFICATIONS" Button
+    t =    95.06s     Wait for com.apple.Preferences to idle
+    t =    95.06s     Find the "NOTIFICATIONS" Button
+    t =    95.09s     Check for interrupting elements affecting "NOTIFICATIONS" Button
+    t =    95.19s     Synthesize event
+    t =    95.50s     Wait for com.apple.Preferences to idle
+    t =    98.84s Waiting 10.0s for Switch (First Match) to exist
+    t =    99.87s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    99.87s         Checking existence of `Switch (First Match)`
+    t =    99.95s Tap Switch (First Match)
+    t =    99.95s     Wait for com.apple.Preferences to idle
+    t =    99.96s     Find the Switch (First Match)
+    t =   100.01s     Check for interrupting elements affecting "ALLOW_NOTIFICATIONS_ID" Switch
+    t =   100.04s     Synthesize event
+    t =   100.47s     Wait for com.apple.Preferences to idle
+    t =   100.48s Find the "ALLOW_NOTIFICATIONS_ID" Switch
+    t =   100.51s Tap "ALLOW_NOTIFICATIONS_ID" Switch[0.92, 0.50]
+    t =   100.51s     Wait for com.apple.Preferences to idle
+    t =   100.51s     Find the "ALLOW_NOTIFICATIONS_ID" Switch
+    t =   100.55s     Check for interrupting elements affecting "ALLOW_NOTIFICATIONS_ID" Switch
+    t =   100.58s     Synthesize event
+    t =   100.60s         Find the "ALLOW_NOTIFICATIONS_ID" Switch
+    t =   100.63s         Find the "ALLOW_NOTIFICATIONS_ID" Switch
+    t =   100.67s         Find the "ALLOW_NOTIFICATIONS_ID" Switch
+    t =   101.09s     Wait for com.apple.Preferences to idle
+    t =   102.86s Open com.studioswiddle.wrenchnote
+    t =   102.86s     Activate com.studioswiddle.wrenchnote
+    t =   103.67s         Wait for com.studioswiddle.wrenchnote to idle
+    t =   107.91s Checking existence of `Any (First Match)`
+    t =   107.97s Tear Down
+Test Case '-[ReminderProof.ReminderProof test2FixInSettings]' passed (108.578 seconds).
+Test Suite 'ReminderProof' passed at 2027-01-02 08:36:53.906.
+	 Executed 1 test, with 0 failures (0 unexpected) in 108.578 (108.581) seconds
+Test Suite 'ReminderProof.xctest' passed at 2027-01-02 08:36:53.907.
+	 Executed 1 test, with 0 failures (0 unexpected) in 108.578 (108.582) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 08:36:53.908.
+	 Executed 1 test, with 0 failures (0 unexpected) in 108.578 (108.587) seconds
+2027-01-02 08:36:56.135 xcodebuild[31915:94961] [MT] IDETestOperationsObserverDebug: 124.372 elapsed -- Testing started completed.
+2027-01-02 08:36:56.135 xcodebuild[31915:94961] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 08:36:56.135 xcodebuild[31915:94961] [MT] IDETestOperationsObserverDebug: 124.372 sec, +124.372 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/ReminderProof-ekfvotzbfavqepdvyxosrbfnifzk/Logs/Test/Test-ReminderProof-2027.01.02_08-34-40-+0200.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
