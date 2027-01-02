@@ -1,0 +1,213 @@
+{
+  "scenario": "fuel_log: Pro through the store",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "a new install is not Pro",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "a new install shows ads",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "store down: no buy button",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "store down: no second vehicle was added",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "name": "summary uses the store price",
+      "expected": "7 days free, then ₹849.00 a year.",
+      "observed": "7 days free, then ₹849.00 a year.",
+      "pass": true
+    },
+    {
+      "name": "button starts the trial",
+      "expected": "Start 7-day free trial",
+      "observed": "Start 7-day free trial",
+      "pass": true
+    },
+    {
+      "name": "terms name the price, the yearly renewal and how to cancel",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "nothing says lifetime any more",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "Terms of Use and Privacy Policy open their pages",
+      "expected": [
+        "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+        "https://shuklamrajat.github.io/widdle-privacy/wrenchnote/"
+      ],
+      "observed": [
+        "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+        "https://shuklamrajat.github.io/widdle-privacy/wrenchnote/"
+      ],
+      "pass": true
+    },
+    {
+      "name": "cancelled: still on the paywall",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "cancelled: not Pro",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "error: not Pro",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "pending: not Pro yet",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "approved later: Pro on with the paywall closed",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "approved purchase was completed with the store",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "10. ads are gone for a subscriber",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "subscriber: second vehicle opens with no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "two vehicles saved",
+      "expected": [
+        "Civic",
+        "F-150"
+      ],
+      "observed": [
+        "Civic",
+        "F-150"
+      ],
+      "pass": true
+    },
+    {
+      "name": "subscriber: export with no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "Settings shows Pro active",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Settings opens the store page to manage it",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "after a restart: still Pro",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "store unreachable: no check was recorded",
+      "expected": 1798865101994,
+      "observed": 1798865101994,
+      "pass": true
+    },
+    {
+      "name": "offline restart: still Pro",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "expired: Pro is off after the next check",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "expired: ads are back",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "expired: the second vehicle is still in the list",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "expired: both vehicles still in the database",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "expired: a third vehicle asks for Pro again",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "restore with nothing: says so",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "restore from another phone: Pro on and the vehicle form opens",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "the store was asked to buy exactly 3 times (cancel, error, pending), no double taps",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    }
+  ]
+}

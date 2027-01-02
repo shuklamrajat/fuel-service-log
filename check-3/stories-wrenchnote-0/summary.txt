@@ -1,0 +1,21 @@
+Device: iPhone 17 (check (800A3968-DF5C-4273-B570-D6F4DBECDD7E) (Booted) )
+PASS launch twice on its own
+PASS ads_e2e_test (439s)
+  ads_e2e_test ads_e2e_test/outside_eea/result.json: 5/5 checks passed
+  ads_e2e_test ads_e2e_test/eea/result.json: 27/27 checks passed
+PASS app_e2e_test (367s)
+  app_e2e_test app_e2e_test/result.json: 53/53 checks passed
+PASS backup_e2e_test (224s)
+  backup_e2e_test backup_e2e_test/backup/result.json: 19/19 checks passed
+PASS billing_e2e_test (224s)
+  billing_e2e_test billing_e2e_test/result.json: 32/32 checks passed
+PASS reminders_e2e_test (173s)
+  reminders_e2e_test reminders_e2e_test/result.json: 17/17 checks passed
+PASS review_shot_test (132s)
+  review_shot_test review_shot_test/result.json: 4/4 checks passed
+PASS review_walkthrough_test (225s)
+  review_walkthrough_test review_walkthrough_test/result.json: 5/5 checks passed
+PASS screens_ios_test (153s)
+  screens_ios_test screens_ios_test/screens/result.json: 7/7 checks passed
+PASS tour_e2e_test (172s)
+  tour_e2e_test tour_e2e_test/tour/result.json: 56/56 checks passed
