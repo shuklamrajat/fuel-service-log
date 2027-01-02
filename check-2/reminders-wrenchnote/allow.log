@@ -1,0 +1,199 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/fuel-service-log/fuel-service-log/out/.dd/Build/Products/ReminderProof_iphonesimulator26.5-arm64.xctestrun -destination id=B3253CFB-8608-4F2C-B1BC-A1B4CE85865A "-only-testing:ReminderProof/ReminderProof/test1Allow"
+
+2027-01-02 08:33:07.337 xcodebuild[22617:71766] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 08:33:07.375 xcodebuild[22617:71766] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:B3253CFB-8608-4F2C-B1BC-A1B4CE85865A, OS:26.5, name:reminders-wrenchnote }
+{ platform:iOS Simulator, arch:x86_64, id:B3253CFB-8608-4F2C-B1BC-A1B4CE85865A, OS:26.5, name:reminders-wrenchnote }
+2027-01-02 08:33:13.302 xcodebuild[22617:71766] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 08:33:24.477490+0500 ReminderProof-Runner[23387:73762] [Default] Running tests...
+2027-01-02 08:33:24.613627+0500 ReminderProof-Runner[23387:73894] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-02 08:33:24.655824+0500 ReminderProof-Runner[23387:73897] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[23387]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109c18310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108f84398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 08:33:33.481.
+Test Suite 'ReminderProof.xctest' started at 2027-01-02 08:33:33.483.
+Test Suite 'ReminderProof' started at 2027-01-02 08:33:33.484.
+Test Case '-[ReminderProof.ReminderProof test1Allow]' started.
+    t =     0.00s Start Test at 2027-01-02 08:33:33.485
+    t =     1.32s Set Up
+    t =     1.34s Open com.studioswiddle.wrenchnote
+    t =     1.34s     Launch com.studioswiddle.wrenchnote
+    t =     2.22s         Setting up automation session
+    t =     4.48s         Wait for com.studioswiddle.wrenchnote to idle
+    t =    20.76s Checking existence of `Alert (First Match)`
+    t =    22.87s Waiting 3.0s for Any (First Match) to exist
+    t =    23.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.94s         Checking existence of `Any (First Match)`
+    t =    24.00s         Capturing element debug description
+    t =    24.91s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.92s         Checking existence of `Any (First Match)`
+    t =    24.98s         Capturing element debug description
+    t =    25.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.88s         Checking existence of `Any (First Match)`
+    t =    25.96s         Capturing element debug description
+    t =    25.98s     Checking existence of `Any (First Match)`
+    t =    26.02s Collecting debug information to assist test failure triage
+    t =    26.03s     Requesting snapshot of accessibility hierarchy for app with pid 23777
+    t =    26.15s Checking existence of `Any (First Match)`
+    t =    26.16s Waiting 2.0s for Any (First Match) to exist
+    t =    27.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    27.21s         Checking existence of `Any (First Match)`
+    t =    27.29s         Capturing element debug description
+    t =    28.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    28.17s         Checking existence of `Any (First Match)`
+    t =    28.20s         Capturing element debug description
+    t =    28.20s     Checking existence of `Any (First Match)`
+    t =    28.23s Collecting debug information to assist test failure triage
+    t =    28.23s     Requesting snapshot of accessibility hierarchy for app with pid 23777
+    t =    28.30s Swipe up Application 'com.studioswiddle.wrenchnote'
+    t =    28.30s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    28.31s     Find the Application 'com.studioswiddle.wrenchnote'
+    t =    28.35s     Check for interrupting elements affecting "Wrenchnote" Application
+    t =    28.42s     Synthesize event
+    t =    29.10s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    29.12s Checking existence of `Any (First Match)`
+    t =    29.15s Waiting 2.0s for Any (First Match) to exist
+    t =    30.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.25s         Checking existence of `Any (First Match)`
+    t =    30.29s         Capturing element debug description
+    t =    31.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    31.16s         Checking existence of `Any (First Match)`
+    t =    31.18s         Capturing element debug description
+    t =    31.18s     Checking existence of `Any (First Match)`
+    t =    31.21s Collecting debug information to assist test failure triage
+    t =    31.21s     Requesting snapshot of accessibility hierarchy for app with pid 23777
+    t =    31.27s Swipe up Application 'com.studioswiddle.wrenchnote'
+    t =    31.27s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    31.29s     Find the Application 'com.studioswiddle.wrenchnote'
+    t =    31.32s     Check for interrupting elements affecting "Wrenchnote" Application
+    t =    31.36s     Synthesize event
+    t =    31.88s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    31.89s Checking existence of `Any (First Match)`
+    t =    31.90s Waiting 2.0s for Any (First Match) to exist
+    t =    32.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    32.96s         Checking existence of `Any (First Match)`
+    t =    32.98s         Capturing element debug description
+    t =    33.91s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    33.91s         Checking existence of `Any (First Match)`
+    t =    33.94s         Capturing element debug description
+    t =    33.95s     Checking existence of `Any (First Match)`
+    t =    33.97s Collecting debug information to assist test failure triage
+    t =    33.97s     Requesting snapshot of accessibility hierarchy for app with pid 23777
+    t =    34.00s Swipe up Application 'com.studioswiddle.wrenchnote'
+    t =    34.00s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    34.01s     Find the Application 'com.studioswiddle.wrenchnote'
+    t =    34.04s     Check for interrupting elements affecting "Wrenchnote" Application
+    t =    34.06s     Synthesize event
+    t =    34.58s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    34.59s Checking existence of `Any (First Match)`
+    t =    34.60s Waiting 2.0s for Any (First Match) to exist
+    t =    35.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    35.68s         Checking existence of `Any (First Match)`
+    t =    35.69s         Capturing element debug description
+    t =    36.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    36.61s         Checking existence of `Any (First Match)`
+    t =    36.63s         Capturing element debug description
+    t =    36.64s     Checking existence of `Any (First Match)`
+    t =    36.66s Collecting debug information to assist test failure triage
+    t =    36.66s     Requesting snapshot of accessibility hierarchy for app with pid 23777
+    t =    36.69s Swipe up Application 'com.studioswiddle.wrenchnote'
+    t =    36.69s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    36.69s     Find the Application 'com.studioswiddle.wrenchnote'
+    t =    36.71s     Check for interrupting elements affecting "Wrenchnote" Application
+    t =    36.74s     Synthesize event
+    t =    37.25s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    37.26s Checking existence of `Any (First Match)`
+    t =    37.29s Waiting 2.0s for Any (First Match) to exist
+    t =    38.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    38.33s         Checking existence of `Any (First Match)`
+    t =    38.35s         Capturing element debug description
+    t =    39.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    39.30s         Checking existence of `Any (First Match)`
+    t =    39.33s         Capturing element debug description
+    t =    39.34s     Checking existence of `Any (First Match)`
+    t =    39.37s Collecting debug information to assist test failure triage
+    t =    39.37s     Requesting snapshot of accessibility hierarchy for app with pid 23777
+    t =    39.42s Swipe up Application 'com.studioswiddle.wrenchnote'
+    t =    39.42s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    39.42s     Find the Application 'com.studioswiddle.wrenchnote'
+    t =    39.45s     Check for interrupting elements affecting "Wrenchnote" Application
+    t =    39.48s     Synthesize event
+    t =    40.00s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    40.01s Checking existence of `Any (First Match)`
+    t =    40.04s Waiting 2.0s for Any (First Match) to exist
+    t =    41.09s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    41.09s         Checking existence of `Any (First Match)`
+    t =    41.12s         Capturing element debug description
+    t =    42.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.05s         Checking existence of `Any (First Match)`
+    t =    42.08s         Capturing element debug description
+    t =    42.08s     Checking existence of `Any (First Match)`
+    t =    42.11s Collecting debug information to assist test failure triage
+    t =    42.11s     Requesting snapshot of accessibility hierarchy for app with pid 23777
+    t =    42.16s Swipe up Application 'com.studioswiddle.wrenchnote'
+    t =    42.16s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    42.18s     Find the Application 'com.studioswiddle.wrenchnote'
+    t =    42.20s     Check for interrupting elements affecting "Wrenchnote" Application
+    t =    42.24s     Synthesize event
+    t =    42.90s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    42.92s Checking existence of `Any (First Match)`
+    t =    42.97s Waiting 2.0s for Any (First Match) to exist
+    t =    43.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    43.99s         Checking existence of `Any (First Match)`
+    t =    44.02s         Capturing element debug description
+    t =    44.98s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    44.98s         Checking existence of `Any (First Match)`
+    t =    45.02s         Capturing element debug description
+    t =    45.02s     Checking existence of `Any (First Match)`
+    t =    45.05s Collecting debug information to assist test failure triage
+    t =    45.05s     Requesting snapshot of accessibility hierarchy for app with pid 23777
+    t =    45.09s Swipe up Application 'com.studioswiddle.wrenchnote'
+    t =    45.10s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    45.11s     Find the Application 'com.studioswiddle.wrenchnote'
+    t =    45.12s     Check for interrupting elements affecting "Wrenchnote" Application
+    t =    45.14s     Synthesize event
+    t =    45.65s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    45.66s Checking existence of `Any (First Match)`
+    t =    45.70s Waiting 2.0s for Any (First Match) to exist
+    t =    46.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    46.72s         Checking existence of `Any (First Match)`
+    t =    46.74s         Capturing element debug description
+    t =    47.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    47.72s         Checking existence of `Any (First Match)`
+    t =    47.74s         Capturing element debug description
+    t =    47.74s     Checking existence of `Any (First Match)`
+    t =    47.76s Collecting debug information to assist test failure triage
+    t =    47.77s     Requesting snapshot of accessibility hierarchy for app with pid 23777
+    t =    47.80s Swipe up Application 'com.studioswiddle.wrenchnote'
+    t =    47.80s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    47.81s     Find the Application 'com.studioswiddle.wrenchnote'
+    t =    47.83s     Check for interrupting elements affecting "Wrenchnote" Application
+    t =    47.85s     Synthesize event
+    t =    48.36s     Wait for com.studioswiddle.wrenchnote to idle
+    t =    48.39s Checking existence of `Any (First Match)`
+    t =    48.73s Requesting snapshot of accessibility hierarchy for app with pid 23777
+    t =    48.87s Requesting snapshot of accessibility hierarchy for app with pid 23777
+/Users/runner/work/fuel-service-log/fuel-service-log/tool/ios_reminders/Tests/ReminderProof.swift:45: error: -[ReminderProof.ReminderProof test1Allow] : XCTAssertTrue failed - no "Turn on reminders" on screen
+    t =    50.87s Tear Down
+Test Case '-[ReminderProof.ReminderProof test1Allow]' failed (51.643 seconds).
+Test Suite 'ReminderProof' failed at 2027-01-02 08:34:25.129.
+	 Executed 1 test, with 1 failure (0 unexpected) in 51.643 (51.645) seconds
+Test Suite 'ReminderProof.xctest' failed at 2027-01-02 08:34:25.130.
+	 Executed 1 test, with 1 failure (0 unexpected) in 51.643 (51.646) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 08:34:25.130.
+	 Executed 1 test, with 1 failure (0 unexpected) in 51.643 (51.649) seconds
+2027-01-02 08:35:54.019 xcodebuild[22617:71766] [MT] IDETestOperationsObserverDebug: 160.691 elapsed -- Testing started completed.
+2027-01-02 08:35:54.019 xcodebuild[22617:71766] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 08:35:54.019 xcodebuild[22617:71766] [MT] IDETestOperationsObserverDebug: 160.691 sec, +160.691 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/ReminderProof-cedracpzanqubxfkvtettmgsyues/Logs/Test/Test-ReminderProof-2027.01.02_08-33-07-+0500.xcresult
+
+Failing tests:
+	ReminderProof.test1Allow()
+
+** TEST EXECUTE FAILED **
+
+Testing started

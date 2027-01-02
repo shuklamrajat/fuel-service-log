@@ -1,0 +1,30 @@
+Attributes: Application, 0x115c3cc80, pid: 23777, label: 'Wrenchnote'
+Element subtree:
+ →Application, 0x115c3cc80, pid: 23777, label: 'Wrenchnote'
+    Window (Main), 0x115c3cdc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x115c3cf00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x115c3d040, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x115c3d180, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x115c3d2c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x115c3e300, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x115c3d900, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x115c3e440, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x115c3e580, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x115c3e1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x115c3d680, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x115c3de00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x115c3d7c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x115c3d540, {{0.0, 0.0}, {402.0, 118.0}}
+                      StaticText, 0x115c3df40, {{16.0, 81.5}, {80.7, 17.0}}, label: 'Wrenchnote'
+                    Other, 0x115c3d400, {{0.0, 0.0}, {402.0, 874.0}}
+                      ScrollView, 0x115c3e080, {{0.0, 268.0}, {402.0, 456.0}}
+                      StaticText, 0x115c3dcc0, {{113.9, 536.0}, {174.2, 32.0}}, label: 'Add your vehicle'
+                      StaticText, 0x115c3da40, {{32.0, 576.0}, {338.0, 48.0}}, label: 'Give it a name you will recognise, like "Civic" or "Work van".'
+                      Button, 0x115c3db80, {{138.2, 644.0}, {125.6, 48.0}}, label: 'Add vehicle'
+Path to element:
+ →Application, 0x115c3cc80, pid: 23777, label: 'Wrenchnote'
+Query chain:
+ →Find: Application 'com.studioswiddle.wrenchnote'
+  Output: {
+    Application, 0x115c3c8c0, pid: 23777, label: 'Wrenchnote'
+  }

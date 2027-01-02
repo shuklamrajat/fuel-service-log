@@ -1,0 +1,5 @@
+wrenchnote on iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-26-5, 2027-01-02 08:30 +05
+seed failed: insert into vehicles(id,name) values(1,'Civic');
+seed failed: delete from reminders; insert into reminders(id,vehicle_id,title,interval_days,last_done_date) values(1,1,'Oil change',30,1796842800);
+FAIL allow: -[ReminderProof.ReminderProof test1Allow] : XCTAssertTrue failed - no "Turn on reminders" on screen 
+stopped here: it was never switched on
