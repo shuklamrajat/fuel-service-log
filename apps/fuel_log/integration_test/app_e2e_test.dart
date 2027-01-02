@@ -244,7 +244,7 @@ void main() {
 
       // Export is Pro: paywall first.
       await d.tapKey('export-csv');
-      await d.waitFor(find.byKey(const Key('offer-pro_annual')));
+      await d.waitSeen('offer-pro_annual');
       log.check('paywall shown before export', true, d.exists('paywall'));
       await d.reveal(find.byKey(const Key('offer-pro_annual')));
       await tester.tap(find.byKey(const Key('offer-pro_annual')));
@@ -306,7 +306,8 @@ void main() {
       // switch (seen on the Fold): wait until the last-tank chip has left the
       // F-150's value, then read the average.
       await d.waitUntil(
-        () => tester.widget<Text>(find.byKey(const Key('last-economy'))).data != '12.86 L/100 km',
+        // At larger text it is below the edge, and textOf scrolls to it.
+        () => !d.exists('last-economy') || tester.widget<Text>(find.byKey(const Key('last-economy'))).data != '12.86 L/100 km',
         'the Civic figures after switching back',
       );
       log.check('Civic average unchanged by F-150', '8.63 L/100 km', await d.textOf('avg-economy'));
@@ -324,6 +325,7 @@ void main() {
       log.check('Civic average in US mpg', '27.27 mpg', await d.textOf('avg-economy'));
       log.check('Civic odometer in miles', '7,705 mi', await d.textOf('odometer'));
       await shots.take('1_next');
+      await d.reveal(find.byKey(const Key('economy-chart')));
       log.check(
         'economy chart in US mpg',
         'Economy per tank. Sep 12 31.36 mpg. Sep 20 22.19 mpg. Oct 12 29.40 mpg.',

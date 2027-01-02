@@ -17,23 +17,7 @@ String _num(double v, int decimals) {
 /// The reason Save was refused, pinned under the title bar. At the bottom of the
 /// form it sat below the keyboard on shorter screens (the Fold unfolded), so
 /// tapping Save looked like it did nothing.
-PreferredSizeWidget? _errorBar(BuildContext context, String? e) => e == null
-    ? null
-    : PreferredSize(
-        preferredSize: const Size.fromHeight(48),
-        child: Container(
-          width: double.infinity,
-          color: Theme.of(context).colorScheme.errorContainer,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: Text(
-            e,
-            key: const Key('form-error'),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: Theme.of(context).colorScheme.onErrorContainer),
-          ),
-        ),
-      );
+PreferredSizeWidget? _errorBar(BuildContext context, String? e) => e == null ? null : errorBar(context, e, key: const Key('form-error'));
 
 // ---------------- vehicle ----------------
 
@@ -103,7 +87,7 @@ class _VehicleEditScreenState extends ConsumerState<VehicleEditScreen> {
             TextFormField(
               key: const Key('vehicle-details'),
               controller: _details,
-              decoration: const InputDecoration(labelText: 'Make, model and year (optional)'),
+              decoration: const InputDecoration(labelText: 'Make and model', hintText: 'Optional'),
             ),
           ],
         ),
@@ -280,7 +264,7 @@ class _FillEditScreenState extends ConsumerState<FillEditScreen> {
                       key: const Key('fill-cost'),
                       controller: _cost,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                      decoration: const InputDecoration(labelText: 'Total paid'),
+                      decoration: const InputDecoration(labelText: 'Total'),
                       validator: (v) => Money.parse(v ?? '') == null ? 'An amount like 52.40' : null,
                     ),
                   ),
@@ -442,7 +426,7 @@ class _ServiceEditScreenState extends ConsumerState<ServiceEditScreen> {
                 key: const Key('service-odometer'),
                 controller: _odo,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: 'Odometer (${distanceLabel(u.distance)}, optional)'),
+                decoration: InputDecoration(labelText: 'Odometer (${distanceLabel(u.distance)})', hintText: 'Optional'),
               ),
               const SizedBox(height: 12),
               TextFormField(
@@ -584,7 +568,7 @@ class _ReminderEditScreenState extends ConsumerState<ReminderEditScreen> {
                 controller: _days,
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(
-                  labelText: 'Every this many days',
+                  labelText: 'Every (days)',
                   helperText: '182 = 6 months, 365 = a year',
                 ),
                 validator: (v) {
@@ -599,7 +583,7 @@ class _ReminderEditScreenState extends ConsumerState<ReminderEditScreen> {
                 key: const Key('reminder-distance'),
                 controller: _dist,
                 keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: 'Every this many ${distanceLabel(u.distance)}'),
+                decoration: InputDecoration(labelText: 'Every (${distanceLabel(u.distance)})'),
               ),
               const SizedBox(height: 12),
               DateField(controller: _lastDate, label: 'Last done on', fieldKey: const Key('reminder-last-date')),
@@ -608,7 +592,7 @@ class _ReminderEditScreenState extends ConsumerState<ReminderEditScreen> {
                 key: const Key('reminder-last-odometer'),
                 controller: _lastOdo,
                 keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: 'Odometer when last done (${distanceLabel(u.distance)})'),
+                decoration: InputDecoration(labelText: 'Last odometer (${distanceLabel(u.distance)})'),
               ),
             ],
           ),

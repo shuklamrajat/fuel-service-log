@@ -81,6 +81,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             key: const Key('vehicle-switcher'),
             value: v.id,
             underline: const SizedBox.shrink(),
+            itemHeight: null, // as tall as the words
             items: [
               for (final x in vehicles) DropdownMenuItem(value: x.id, child: Text(x.name)),
               const DropdownMenuItem(value: -1, child: Text('+ Add vehicle')),

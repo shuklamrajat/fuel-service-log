@@ -95,21 +95,17 @@ class _CostsTabState extends ConsumerState<CostsTab> {
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
-            child: Row(
+            child: SideBySide(
               children: [
-                Expanded(
-                  child: StatTile(
-                    label: 'Distance',
-                    value: fmtDistance(c.distanceM, units),
-                    valueKey: const Key('cost-distance'),
-                  ),
+                StatTile(
+                  label: 'Distance',
+                  value: fmtDistance(c.distanceM, units),
+                  valueKey: const Key('cost-distance'),
                 ),
-                Expanded(
-                  child: StatTile(
-                    label: 'Per distance',
-                    value: costPerDistanceText(c, units, currency),
-                    valueKey: const Key('cost-per-distance'),
-                  ),
+                StatTile(
+                  label: 'Per distance',
+                  value: costPerDistanceText(c, units, currency),
+                  valueKey: const Key('cost-per-distance'),
                 ),
               ],
             ),
@@ -132,24 +128,19 @@ class _CostsTabState extends ConsumerState<CostsTab> {
         ),
         Padding(
           padding: const EdgeInsets.all(12),
-          child: Row(
+          child: SideBySide(
             children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  key: const Key('export-csv'),
-                  icon: const Icon(Icons.table_chart_outlined),
-                  label: const Text('CSV'),
-                  onPressed: c.fills.isEmpty && c.services.isEmpty ? null : () => _export(c, label, pdf: false),
-                ),
+              OutlinedButton.icon(
+                key: const Key('export-csv'),
+                icon: const Icon(Icons.table_chart_outlined),
+                label: const Text('CSV'),
+                onPressed: c.fills.isEmpty && c.services.isEmpty ? null : () => _export(c, label, pdf: false),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: FilledButton.icon(
-                  key: const Key('export-pdf'),
-                  icon: const Icon(Icons.picture_as_pdf_outlined),
-                  label: const Text('PDF history'),
-                  onPressed: c.fills.isEmpty && c.services.isEmpty ? null : () => _export(c, label, pdf: true),
-                ),
+              FilledButton.icon(
+                key: const Key('export-pdf'),
+                icon: const Icon(Icons.picture_as_pdf_outlined),
+                label: const Text('PDF history'),
+                onPressed: c.fills.isEmpty && c.services.isEmpty ? null : () => _export(c, label, pdf: true),
               ),
             ],
           ),
@@ -180,21 +171,24 @@ class _CostHero extends StatelessWidget {
     );
     Widget legend(Color col, String label, int cents, Key key) => Padding(
       padding: const EdgeInsets.only(top: 6),
-      child: Row(
-        children: [
-          Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(color: col, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 8),
-          Text('$label ', style: TextStyle(color: brand.onBrand.withValues(alpha: 0.8))),
-          Text(
-            money(cents),
-            key: key,
-            style: TextStyle(color: brand.onBrand, fontWeight: FontWeight.w800),
-          ),
-        ],
+      child: FitOneLine(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(color: col, shape: BoxShape.circle),
+            ),
+            const SizedBox(width: 8),
+            Text('$label ', style: TextStyle(color: brand.onBrand.withValues(alpha: 0.8))),
+            Text(
+              money(cents),
+              key: key,
+              style: TextStyle(color: brand.onBrand, fontWeight: FontWeight.w800),
+            ),
+          ],
+        ),
       ),
     );
     return BrandPanel(

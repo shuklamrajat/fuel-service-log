@@ -1,3 +1,4 @@
+import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,10 +14,10 @@ class UnitsSection extends ConsumerWidget {
     final n = ref.read(unitsProvider.notifier);
     return Column(
       children: [
-        ListTile(
+        ChoiceTile(
           leading: const Icon(Icons.straighten),
           title: const Text('Distance'),
-          trailing: DropdownButton<DistanceUnit>(
+          choice: DropdownButton<DistanceUnit>(
             key: const Key('unit-distance'),
             value: u.distance,
             items: const [
@@ -26,10 +27,10 @@ class UnitsSection extends ConsumerWidget {
             onChanged: (v) => n.set(distance: v),
           ),
         ),
-        ListTile(
+        ChoiceTile(
           leading: const Icon(Icons.water_drop_outlined),
           title: const Text('Fuel'),
-          trailing: DropdownButton<VolumeUnit>(
+          choice: DropdownButton<VolumeUnit>(
             key: const Key('unit-volume'),
             value: u.volume,
             items: const [
@@ -40,10 +41,10 @@ class UnitsSection extends ConsumerWidget {
             onChanged: (v) => n.set(volume: v),
           ),
         ),
-        ListTile(
+        ChoiceTile(
           leading: const Icon(Icons.speed),
           title: const Text('Economy'),
-          trailing: DropdownButton<EconomyUnit>(
+          choice: DropdownButton<EconomyUnit>(
             key: const Key('unit-economy'),
             value: u.economy,
             items: const [

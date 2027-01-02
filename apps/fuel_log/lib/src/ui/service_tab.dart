@@ -58,12 +58,12 @@ class ServiceTab extends ConsumerWidget {
               return Appear(
                 index: i++,
                 child: Card(
-                  child: ListTile(
+                  child: ChoiceTile(
                     key: Key('reminder-${r.id}'),
                     leading: _DueRing(used: _used(r, now, odo), color: color, icon: _iconFor(r.title)),
                     title: Text(r.title, style: const TextStyle(fontWeight: FontWeight.w700)),
                     subtitle: Text(due.isEmpty ? 'No due point set' : 'Due $due'),
-                    trailing: Container(
+                    choice: Container(
                       key: Key('reminder-state-${r.id}'),
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
