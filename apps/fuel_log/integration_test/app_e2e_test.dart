@@ -49,6 +49,7 @@ void main() {
   testWidgets('two vehicles, partial/missed/back-filled fill-ups, reminders, export, units', (tester) async {
     WidgetController.hitTestWarningShouldBeFatal = true;
     Motion.ambient = false; // endless decorative loops would block pumpAndSettle
+    useUsPhone(tester);
     addTearDown(() => Motion.ambient = true);
     final semantics = tester.ensureSemantics();
     final log = E2eLog('fuel_log: two vehicles, partial/missed/back-filled fills, reminders, units', artifactRoot);

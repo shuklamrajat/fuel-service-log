@@ -33,7 +33,7 @@ review until Rajat has seen it and said yes.
 ```text
 See what your car really costs, and never miss an oil change. Wrenchnote is a fuel log, MPG tracker and car maintenance reminder in one friendly app, built to give you numbers you can actually trust.
 
-Log a fill-up in seconds and Wrenchnote works out your real fuel economy, tank by tank. Add your services and it reminds you when the next one is due, by date, by distance or both. No account, no sign-up, and your car's history stays on your phone.
+Open Wrenchnote and the first thing you see is what your car needs next, and how close it is. Log a fill-up in seconds and it works out your real fuel economy, tank by tank. No account, no sign-up, and your car's history stays on your phone.
 
 ✨ HOW IT WORKS
 1. Add your car: a name and, if you like, make, model and year
@@ -49,7 +49,7 @@ Log a fill-up in seconds and Wrenchnote works out your real fuel economy, tank b
 • See your average economy, your last tank and a chart of every tank over time
 
 🧮 WHY THE NUMBERS ARE RIGHT
-Fuel economy is only accurate measured from one full tank to the next. Wrenchnote uses this full-to-full method automatically, folding partial top-ups into the next full tank and skipping any tank with a missed fill-up, so one forgotten receipt never ruins your average.
+Fuel economy is only accurate from one full tank to the next. Wrenchnote works this way on its own, so one forgotten receipt never ruins your average.
 
 📏 YOUR UNITS, YOUR WAY
 • Fuel economy in L/100 km, km/L, US mpg or UK mpg
@@ -57,6 +57,8 @@ Fuel economy is only accurate measured from one full tank to the next. Wrenchnot
 • Switch any time: your history is stored once and shown in the units you choose
 
 🔧 SERVICE REMINDERS
+• Your phone reminds you before a job is due, worked out from how much you really drive
+• Start with one tap: oil change, tire rotation and inspection are ready
 • Remind by time, distance or both: oil every 6 months or 5,000 km, whichever comes first
 • A ring on each reminder shows how much of the interval is used
 • See at a glance what's overdue and what's due soon
@@ -69,7 +71,7 @@ Fuel economy is only accurate measured from one full tank to the next. Wrenchnot
 • Distance driven, so the cost per km or mile is based on real driving
 
 🛠️ MEET WRENCHNOTE
-Wrenchnote is a little logbook with a wrench and a smile, and it's designed to feel good to use: smooth animations, charts that draw themselves as your data grows, and a calm dark mode for late drives. Prefer less movement? Wrenchnote follows your phone's reduce-motion setting.
+Wrenchnote is a little logbook with a wrench and a smile, and it's designed to feel good to use: smooth animations, charts that draw themselves as your data grows, and a calm dark mode for late drives.
 
 🚗 EVERY VEHICLE, AND EXPORTS (PRO)
 • Track as many cars, motorbikes, vans and trucks as you own, each with its own history
@@ -92,7 +94,7 @@ WHO IT'S FOR
 Drivers who want to know their real fuel consumption and keep on top of maintenance: daily commuters, families with more than one car, rideshare and delivery drivers tracking costs, motorbike riders, and anyone getting a car ready to sell with a full service record.
 
 FREE AND PRO
-Wrenchnote is free for one vehicle with unlimited fill-ups, reminders, services and cost reports. Wrenchnote Pro adds more vehicles, exports and no ads: $9.99 a year after a 7-day free trial. Pro renews yearly unless cancelled at least 24 hours before the period ends; manage or cancel it in your Apple Account settings. Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Wrenchnote is free for one vehicle with unlimited fill-ups, reminders, services and cost reports. Wrenchnote Pro removes the ads and adds more vehicles and exports: $9.99 a year after a 7-day free trial. Pro renews yearly unless cancelled at least 24 hours before the period ends; manage or cancel it in your Apple Account settings. Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 Questions or ideas? We read every message, and the best ideas end up in the app.
 ```
