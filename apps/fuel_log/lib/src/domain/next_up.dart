@@ -140,7 +140,7 @@ ReminderPlan servicePlan({
     final title = '${x.title} for $vehicle';
     final due = x.status.dueDate;
     if (due != null) {
-      final key = 'svc-${x.id}-${due.year}${due.month}${due.day}';
+      final key = 'svc-${x.id}-${due.year}-${due.month}-${due.day}';
       add('$key-week', _nine(_plus(due, -7)), title, 'Due in a week, on ${day(due)}.');
       add('$key-day', _nine(due), title, 'Due today.');
     }
