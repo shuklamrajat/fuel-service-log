@@ -76,6 +76,8 @@ APPS = {
         dark=('#121838', '#1C1233', '#FF7043'),
         confetti=['#3949AB', '#FF7043', '#26A69A', '#FFCA28'],
         slides=[
+            ('1_next', '2_reminders', 'Know what your car needs next.',
+             'Oil, tires, inspection: the first screen says what comes first.', False, True),
             ('1_fuel', '3_costs', 'Real fuel economy. Every tank.',
              "Partial and missed fill-ups won't skew your numbers.", False, True),
             ('2_reminders', '1_fuel', 'Never miss an oil change.',

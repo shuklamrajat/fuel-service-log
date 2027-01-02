@@ -323,6 +323,7 @@ void main() {
       await tester.pumpAndSettle();
       log.check('Civic average in US mpg', '27.27 mpg', await d.textOf('avg-economy'));
       log.check('Civic odometer in miles', '7,705 mi', await d.textOf('odometer'));
+      await shots.take('1_next');
       log.check(
         'economy chart in US mpg',
         'Economy per tank. Sep 12 31.36 mpg. Sep 20 22.19 mpg. Oct 12 29.40 mpg.',
