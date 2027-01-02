@@ -1,0 +1,39 @@
+{
+  "scenario": "fuel_log: App Review walkthrough",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "opens on the welcome pages",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "economy from two full tanks",
+      "expected": "8.00 L/100 km",
+      "observed": "8.00 L/100 km",
+      "pass": true
+    },
+    {
+      "name": "Pro is on after buying",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "second vehicle opens with no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "two vehicles saved",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    }
+  ]
+}

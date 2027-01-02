@@ -1,0 +1,22 @@
+Device: iPad Pro 13-inch (M4) (check (2B2BD198-0AC5-4128-AB03-BFBE91B5D2C5) (Booted) )
+PASS launch twice on its own
+RETRY ads_e2e_test: the test never started on the simulator (stuck on the launch screen)
+PASS ads_e2e_test (852s)
+  ads_e2e_test ads_e2e_test/outside_eea/result.json: 5/5 checks passed
+  ads_e2e_test ads_e2e_test/eea/result.json: 27/27 checks passed
+PASS app_e2e_test (328s)
+  app_e2e_test app_e2e_test/result.json: 53/53 checks passed
+PASS backup_e2e_test (268s)
+  backup_e2e_test backup_e2e_test/backup/result.json: 19/19 checks passed
+PASS billing_e2e_test (213s)
+  billing_e2e_test billing_e2e_test/result.json: 32/32 checks passed
+PASS reminders_e2e_test (263s)
+  reminders_e2e_test reminders_e2e_test/result.json: 17/17 checks passed
+PASS review_shot_test (152s)
+  review_shot_test review_shot_test/result.json: 4/4 checks passed
+PASS review_walkthrough_test (310s)
+  review_walkthrough_test review_walkthrough_test/result.json: 5/5 checks passed
+PASS screens_ios_test (314s)
+  screens_ios_test screens_ios_test/screens/result.json: 7/7 checks passed
+PASS tour_e2e_test (226s)
+  tour_e2e_test tour_e2e_test/tour/result.json: 56/56 checks passed
